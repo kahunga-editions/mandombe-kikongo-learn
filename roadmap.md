@@ -1,15 +1,17 @@
 # Roadmap
 
 ## En cours
+- [x] Etendre la collection convertie Mbuta Matondo a tous les lecteurs du site ; retirer les appels TTS commerciaux et les voix sources publiques ; tests et lecture connectee verifies
+- [ ] Completer la couverture vocale du dictionnaire, des lecons, des traductions et du Professeur — attend les references de prononciation manquantes ou un moteur TTS Lari valide et independant
 - [x] Corriger les chemins des sources de conversion Mbuta Matondo et verifier une conversion reelle
 - [ ] Terminer les trois lots de conversion des 136 sources en voix Mbuta Matondo — traitements en cours
-- [ ] Installer uniquement les fichiers convertis permanents et verifier leur lecture dans le site — attend la fin des conversions
+- [ ] Installer tous les fichiers convertis permanents — installation partielle verifiee ; attend la fin des conversions
 - [x] Cadrer tous les glyphes de la page Mandombe (référence, boutons, exemples)
 - [x] Copier sur le site les enregistrements du tableau (131 sur 137) et les jouer en priorité
 - [ ] 6 enregistrements du tableau non copiés (fichiers Drive privés ou supprimés) — attend leur partage public
 - [x] Préparer le guide d'indépendance vocale et la checklist des 353 syllabes
 - [x] Installer le moteur de voix local : manifeste des 353 clips, découpeur syllabique, lecture dans le navigateur
-- [ ] Déposer les 353 clips MP3 dans `public/audio/lari/syllables/` — bloqué : aucune voix disponible (ElevenLabs en 402) et aucun enregistrement humain fourni
+- [ ] Deposer les 353 clips syllabiques en voix Mbuta Matondo — attend des references de prononciation pour chaque cellule manquante ; aucune syllabe fabriquee
 - [ ] Faire entendre les mots du dictionnaire avec la voix du site, sans appel ElevenLabs — après dépôt des clips
 - [x] Retirer les boutons d'abonnement et désactiver toute nouvelle souscription mensuelle ; conserver uniquement PayPal à 37 EUR à vie
 - [x] Retrouver la vraie page PayPal Developer et guider vers le Client ID sans schéma inventé

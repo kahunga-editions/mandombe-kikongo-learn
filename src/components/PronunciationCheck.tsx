@@ -5,9 +5,9 @@ import {
 import { cn } from "@/lib/utils";
 import { lookupLari } from "@/lib/lariDictionary";
 import { diagnose as diagnoseLocal, isWebSpeechSupported, recognizeOnce } from "@/lib/lariSyllables";
+import { createMbutaAudio } from "@/lib/mbutaVoice";
 
 const STT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/stt-lari`;
-const TTS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/tts-lari-cached`;
 
 type Verdict = "excellent" | "good" | "retry";
 type SylStatus = "ok" | "near" | "wrong" | "missing" | "extra";
@@ -145,24 +145,8 @@ const PronunciationCheck = ({ expected, mandombe, meaning, className, compact }:
 
   const playExample = useCallback(async () => {
     try {
-      if (exampleAudioRef.current) {
-        exampleAudioRef.current.currentTime = 0;
-        await exampleAudioRef.current.play();
-        return;
-      }
-      const resp = await fetch(TTS_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
-        body: JSON.stringify({ text: expected }),
-      });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
-      const url: string | undefined = data.url || (data.audioContent ? `data:audio/mpeg;base64,${data.audioContent}` : undefined);
-      if (!url) throw new Error("no audio");
-      const audio = new Audio(url);
+      exampleAudioRef.current?.pause();
+      const audio = await createMbutaAudio(expected);
       exampleAudioRef.current = audio;
       await audio.play();
     } catch {

@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import PronunciationCheck from "@/components/PronunciationCheck";
 import { cleanMandombe } from "@/lib/mandombeText";
+import { createMbutaAudio } from "@/lib/mbutaVoice";
 
 import lecon00 from "../../supabase/functions/_shared/mbuta-lecon-00.json";
 import lecon03 from "../../supabase/functions/_shared/mbuta-lecon-03.json";
@@ -43,7 +44,6 @@ type Choices = { options: string[]; correctIndex: number };
 type Block = { lari: string; fr: string };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/mbuta-matondo`;
-const TTS_LARI_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/elevenlabs-tts-lari`;
 const STT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/stt-lari`;
 
 // ---------- Parsing helpers ----------
@@ -148,21 +148,11 @@ const audioCache = new Map<string, HTMLAudioElement>();
 async function fetchTTSAudio(text: string): Promise<HTMLAudioElement | null> {
   const plain = stripForTTS(text);
   if (!plain) return null;
-  const key = plain.slice(0, 200);
+  const key = plain;
   const cached = audioCache.get(key);
   if (cached) return cached;
 
-  const resp = await fetch(TTS_LARI_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-    },
-    body: JSON.stringify({ text: plain }),
-  });
-  if (!resp.ok) throw new Error("TTS failed");
-  const data = await resp.json();
-  const audio = new Audio(`data:audio/mpeg;base64,${data.audioContent}`);
+  const audio = await createMbutaAudio(plain);
   audioCache.set(key, audio);
   return audio;
 }
@@ -376,7 +366,7 @@ const MbutaMatondoChat = () => {
         });
       }
     } catch {
-      toast({ title: t("mbuta.error"), description: "TTS failed", variant: "destructive" });
+      toast({ title: t("mbuta.error"), description: "Audio Mbuta Matondo indisponible pour ce texte.", variant: "destructive" });
     } finally {
       isPlayingRef.current = false;
       setSpeakingIdx(null);
