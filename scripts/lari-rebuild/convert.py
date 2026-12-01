@@ -6,13 +6,13 @@ sys.path.insert(0, os.getcwd())
 import inference
 import torch
 torch.set_num_threads(2)
-args = SimpleNamespace(f0_condition=False, auto_f0_adjust=False, semi_tone_shift=0, checkpoint=None, config=None, fp16=False, target='/root/vc/ref/ref.wav', diffusion_steps=30, length_adjust=1.0, inference_cfg_rate=0.7, output='/root/vc/rebuild/vcwav')
+args = SimpleNamespace(f0_condition=False, auto_f0_adjust=False, semi_tone_shift=0, checkpoint=None, config=None, fp16=False, target='/root/vc/ref/ref.wav', diffusion_steps=int(os.environ.get('STEPS','30')), length_adjust=1.0, inference_cfg_rate=0.7, output='/root/vc/rebuild/vcwav')
 models = inference.load_models(args)
 inference.load_models = lambda _: models
-sources = sorted(Path('/root/vc/rebuild/raw').glob('*.wav'))
+sources = sorted(Path(os.environ.get('RAW','/root/vc/rebuild/raw')).glob('*.wav'))
 if '--pilot' in sys.argv: sources = sources[:1]
 if 'PART' in os.environ: sources = sources[int(os.environ['PART'])::3]
-output = Path('/root/vc/rebuild/converted'); output.mkdir(exist_ok=True)
+output = Path(os.environ.get('OUT','/root/vc/rebuild/converted')); output.mkdir(exist_ok=True)
 failures=[]
 for n, source in enumerate(sources, 1):
     dest = output / (source.stem+'.mp3')
@@ -20,8 +20,8 @@ for n, source in enumerate(sources, 1):
     try:
         args.source=str(source)
         inference.main(args)
-        wav=Path(args.output)/f'vc_{source.stem}_ref_1.0_30_0.7.wav'
-        subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-af','loudnorm=I=-16:TP=-1.5','-ar','44100','-b:a','128k',str(dest)],check=True)
+        wav=Path(args.output)/f'vc_{source.stem}_ref_1.0_{args.diffusion_steps}_0.7.wav'
+        subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-af','highpass=f=80,afftdn=nf=-28,agate=threshold=0.015:ratio=2.5:attack=5:release=80,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=120,loudnorm=I=-16:TP=-1.5','-ar','44100','-b:a','128k',str(dest)],check=True)
         print(f'CONVERTED {n}/{len(sources)} {(source.stem+'.mp3')}', flush=True)
     except Exception as e:
         failures.append({'file':(source.stem+'.mp3'),'error':str(e)})
