@@ -1,6 +1,10 @@
 # Roadmap
 
 ## En cours
+- [x] Préparer le guide d'indépendance vocale et la checklist des 353 syllabes
+- [x] Installer le moteur de voix local : manifeste des 353 clips, découpeur syllabique, lecture dans le navigateur
+- [ ] Déposer les 353 clips MP3 dans `public/audio/lari/syllables/` — bloqué : aucune voix disponible (ElevenLabs en 402) et aucun enregistrement humain fourni
+- [ ] Faire entendre les mots du dictionnaire avec la voix du site, sans appel ElevenLabs — après dépôt des clips
 - [x] Retirer les boutons d'abonnement et désactiver toute nouvelle souscription mensuelle ; conserver uniquement PayPal à 37 EUR à vie
 - [x] Retrouver la vraie page PayPal Developer et guider vers le Client ID sans schéma inventé
 - [x] Ajouter le paiement PayPal unique de 37 EUR avec accès Premium à vie après confirmation du paiement

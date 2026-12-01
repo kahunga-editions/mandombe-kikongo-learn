@@ -1,0 +1,1772 @@
+{
+ "clips": {
+  "a": {
+   "file": "005_a.mp3",
+   "group": "BISIMBA",
+   "prompt": "a"
+  },
+  "ba": {
+   "file": "017_ba.mp3",
+   "group": "B",
+   "prompt": "ba"
+  },
+  "be": {
+   "file": "015_be.mp3",
+   "group": "B",
+   "prompt": "be"
+  },
+  "bi": {
+   "file": "013_bi.mp3",
+   "group": "B",
+   "prompt": "bi"
+  },
+  "bia": {
+   "file": "020_bia.mp3",
+   "group": "B",
+   "prompt": "bia"
+  },
+  "bie": {
+   "file": "018_bie.mp3",
+   "group": "B",
+   "prompt": "bie"
+  },
+  "bio": {
+   "file": "019_bio.mp3",
+   "group": "B",
+   "prompt": "bio"
+  },
+  "biu": {
+   "file": "021_biu.mp3",
+   "group": "B",
+   "prompt": "biu"
+  },
+  "bo": {
+   "file": "016_bo.mp3",
+   "group": "B",
+   "prompt": "bo"
+  },
+  "bu": {
+   "file": "014_bu.mp3",
+   "group": "B",
+   "prompt": "bu"
+  },
+  "bua": {
+   "file": "024_bua.mp3",
+   "group": "B",
+   "prompt": "bua"
+  },
+  "bue": {
+   "file": "022_bue.mp3",
+   "group": "B",
+   "prompt": "bue"
+  },
+  "bui": {
+   "file": "023_bui.mp3",
+   "group": "B",
+   "prompt": "bui"
+  },
+  "da": {
+   "file": "029_da.mp3",
+   "group": "D",
+   "prompt": "da"
+  },
+  "de": {
+   "file": "027_de.mp3",
+   "group": "D",
+   "prompt": "de"
+  },
+  "di": {
+   "file": "025_di.mp3",
+   "group": "D",
+   "prompt": "di"
+  },
+  "dia": {
+   "file": "032_dia.mp3",
+   "group": "D",
+   "prompt": "dia"
+  },
+  "die": {
+   "file": "030_die.mp3",
+   "group": "D",
+   "prompt": "die"
+  },
+  "dio": {
+   "file": "031_dio.mp3",
+   "group": "D",
+   "prompt": "dio"
+  },
+  "diu": {
+   "file": "033_diu.mp3",
+   "group": "D",
+   "prompt": "diu"
+  },
+  "dja": {
+   "file": "334_dja.mp3",
+   "group": "DJ",
+   "prompt": "dja"
+  },
+  "dje": {
+   "file": "332_dje.mp3",
+   "group": "DJ",
+   "prompt": "dje"
+  },
+  "dji": {
+   "file": "330_dji.mp3",
+   "group": "DJ",
+   "prompt": "dji"
+  },
+  "djo": {
+   "file": "333_djo.mp3",
+   "group": "DJ",
+   "prompt": "djo"
+  },
+  "dju": {
+   "file": "331_dju.mp3",
+   "group": "DJ",
+   "prompt": "dju"
+  },
+  "djua": {
+   "file": "337_djua.mp3",
+   "group": "DJ",
+   "prompt": "djua"
+  },
+  "djue": {
+   "file": "335_djue.mp3",
+   "group": "DJ",
+   "prompt": "djue"
+  },
+  "djui": {
+   "file": "336_djui.mp3",
+   "group": "DJ",
+   "prompt": "djui"
+  },
+  "do": {
+   "file": "028_do.mp3",
+   "group": "D",
+   "prompt": "do"
+  },
+  "du": {
+   "file": "026_du.mp3",
+   "group": "D",
+   "prompt": "du"
+  },
+  "dua": {
+   "file": "036_dua.mp3",
+   "group": "D",
+   "prompt": "dua"
+  },
+  "due": {
+   "file": "034_due.mp3",
+   "group": "D",
+   "prompt": "due"
+  },
+  "dui": {
+   "file": "035_dui.mp3",
+   "group": "D",
+   "prompt": "dui"
+  },
+  "e": {
+   "file": "003_e.mp3",
+   "group": "BISIMBA",
+   "prompt": "e"
+  },
+  "fa": {
+   "file": "041_fa.mp3",
+   "group": "F",
+   "prompt": "fa"
+  },
+  "fe": {
+   "file": "039_fe.mp3",
+   "group": "F",
+   "prompt": "fe"
+  },
+  "fi": {
+   "file": "037_fi.mp3",
+   "group": "F",
+   "prompt": "fi"
+  },
+  "fia": {
+   "file": "044_fia.mp3",
+   "group": "F",
+   "prompt": "fia"
+  },
+  "fie": {
+   "file": "042_fie.mp3",
+   "group": "F",
+   "prompt": "fie"
+  },
+  "fio": {
+   "file": "043_fio.mp3",
+   "group": "F",
+   "prompt": "fio"
+  },
+  "fiu": {
+   "file": "045_fiu.mp3",
+   "group": "F",
+   "prompt": "fiu"
+  },
+  "fo": {
+   "file": "040_fo.mp3",
+   "group": "F",
+   "prompt": "fo"
+  },
+  "fu": {
+   "file": "038_fu.mp3",
+   "group": "F",
+   "prompt": "fu"
+  },
+  "fua": {
+   "file": "048_fua.mp3",
+   "group": "F",
+   "prompt": "fua"
+  },
+  "fue": {
+   "file": "046_fue.mp3",
+   "group": "F",
+   "prompt": "fue"
+  },
+  "fui": {
+   "file": "047_fui.mp3",
+   "group": "F",
+   "prompt": "fui"
+  },
+  "ga": {
+   "file": "053_ga.mp3",
+   "group": "G",
+   "prompt": "ga"
+  },
+  "ge": {
+   "file": "051_ge.mp3",
+   "group": "G",
+   "prompt": "guê"
+  },
+  "gi": {
+   "file": "049_gi.mp3",
+   "group": "G",
+   "prompt": "guî"
+  },
+  "gia": {
+   "file": "056_gia.mp3",
+   "group": "G",
+   "prompt": "guîa"
+  },
+  "gie": {
+   "file": "054_gie.mp3",
+   "group": "G",
+   "prompt": "guîe"
+  },
+  "gio": {
+   "file": "055_gio.mp3",
+   "group": "G",
+   "prompt": "guîo"
+  },
+  "go": {
+   "file": "052_go.mp3",
+   "group": "G",
+   "prompt": "go"
+  },
+  "gu": {
+   "file": "050_gu.mp3",
+   "group": "G",
+   "prompt": "gu"
+  },
+  "gua": {
+   "file": "059_gua.mp3",
+   "group": "G",
+   "prompt": "gua"
+  },
+  "gue": {
+   "file": "057_gue.mp3",
+   "group": "G",
+   "prompt": "gue"
+  },
+  "gui": {
+   "file": "058_gui.mp3",
+   "group": "G",
+   "prompt": "gui"
+  },
+  "i": {
+   "file": "001_i.mp3",
+   "group": "BISIMBA",
+   "prompt": "i"
+  },
+  "ia": {
+   "file": "008_ia.mp3",
+   "group": "BISIMBA",
+   "prompt": "ia"
+  },
+  "ie": {
+   "file": "006_ie.mp3",
+   "group": "BISIMBA",
+   "prompt": "ie"
+  },
+  "io": {
+   "file": "007_io.mp3",
+   "group": "BISIMBA",
+   "prompt": "io"
+  },
+  "iu": {
+   "file": "009_iu.mp3",
+   "group": "BISIMBA",
+   "prompt": "iu"
+  },
+  "ja": {
+   "file": "350_ja.mp3",
+   "group": "J",
+   "prompt": "ja"
+  },
+  "je": {
+   "file": "348_je.mp3",
+   "group": "J",
+   "prompt": "je"
+  },
+  "ji": {
+   "file": "346_ji.mp3",
+   "group": "J",
+   "prompt": "ji"
+  },
+  "jo": {
+   "file": "349_jo.mp3",
+   "group": "J",
+   "prompt": "jo"
+  },
+  "ju": {
+   "file": "347_ju.mp3",
+   "group": "J",
+   "prompt": "jou"
+  },
+  "jua": {
+   "file": "353_jua.mp3",
+   "group": "J",
+   "prompt": "joua"
+  },
+  "jue": {
+   "file": "351_jue.mp3",
+   "group": "J",
+   "prompt": "joue"
+  },
+  "jui": {
+   "file": "352_jui.mp3",
+   "group": "J",
+   "prompt": "joui"
+  },
+  "ka": {
+   "file": "185_ka.mp3",
+   "group": "K",
+   "prompt": "ka"
+  },
+  "ke": {
+   "file": "183_ke.mp3",
+   "group": "K",
+   "prompt": "ke"
+  },
+  "ki": {
+   "file": "181_ki.mp3",
+   "group": "K",
+   "prompt": "ki"
+  },
+  "kia": {
+   "file": "188_kia.mp3",
+   "group": "K",
+   "prompt": "kia"
+  },
+  "kie": {
+   "file": "186_kie.mp3",
+   "group": "K",
+   "prompt": "kie"
+  },
+  "kio": {
+   "file": "187_kio.mp3",
+   "group": "K",
+   "prompt": "kio"
+  },
+  "kiu": {
+   "file": "189_kiu.mp3",
+   "group": "K",
+   "prompt": "kiu"
+  },
+  "ko": {
+   "file": "184_ko.mp3",
+   "group": "K",
+   "prompt": "ko"
+  },
+  "ku": {
+   "file": "182_ku.mp3",
+   "group": "K",
+   "prompt": "ku"
+  },
+  "kua": {
+   "file": "192_kua.mp3",
+   "group": "K",
+   "prompt": "kua"
+  },
+  "kue": {
+   "file": "190_kue.mp3",
+   "group": "K",
+   "prompt": "kue"
+  },
+  "kui": {
+   "file": "191_kui.mp3",
+   "group": "K",
+   "prompt": "kui"
+  },
+  "la": {
+   "file": "197_la.mp3",
+   "group": "L",
+   "prompt": "la"
+  },
+  "le": {
+   "file": "195_le.mp3",
+   "group": "L",
+   "prompt": "le"
+  },
+  "li": {
+   "file": "193_li.mp3",
+   "group": "L",
+   "prompt": "li"
+  },
+  "lia": {
+   "file": "200_lia.mp3",
+   "group": "L",
+   "prompt": "lia"
+  },
+  "lie": {
+   "file": "198_lie.mp3",
+   "group": "L",
+   "prompt": "lie"
+  },
+  "lio": {
+   "file": "199_lio.mp3",
+   "group": "L",
+   "prompt": "lio"
+  },
+  "liu": {
+   "file": "201_liu.mp3",
+   "group": "L",
+   "prompt": "liu"
+  },
+  "lo": {
+   "file": "196_lo.mp3",
+   "group": "L",
+   "prompt": "lo"
+  },
+  "lu": {
+   "file": "194_lu.mp3",
+   "group": "L",
+   "prompt": "lu"
+  },
+  "lua": {
+   "file": "204_lua.mp3",
+   "group": "L",
+   "prompt": "lua"
+  },
+  "lue": {
+   "file": "202_lue.mp3",
+   "group": "L",
+   "prompt": "lue"
+  },
+  "lui": {
+   "file": "203_lui.mp3",
+   "group": "L",
+   "prompt": "lui"
+  },
+  "ma": {
+   "file": "209_ma.mp3",
+   "group": "M",
+   "prompt": "ma"
+  },
+  "mba": {
+   "file": "064_mba.mp3",
+   "group": "MB",
+   "prompt": "mba"
+  },
+  "mbe": {
+   "file": "062_mbe.mp3",
+   "group": "MB",
+   "prompt": "mbe"
+  },
+  "mbi": {
+   "file": "060_mbi.mp3",
+   "group": "MB",
+   "prompt": "mbi"
+  },
+  "mbo": {
+   "file": "063_mbo.mp3",
+   "group": "MB",
+   "prompt": "mbo"
+  },
+  "mbu": {
+   "file": "061_mbu.mp3",
+   "group": "MB",
+   "prompt": "mbu"
+  },
+  "mbua": {
+   "file": "067_mbua.mp3",
+   "group": "MB",
+   "prompt": "mbua"
+  },
+  "mbue": {
+   "file": "065_mbue.mp3",
+   "group": "MB",
+   "prompt": "mbue"
+  },
+  "mbui": {
+   "file": "066_mbui.mp3",
+   "group": "MB",
+   "prompt": "mbui"
+  },
+  "me": {
+   "file": "207_me.mp3",
+   "group": "M",
+   "prompt": "me"
+  },
+  "mfa": {
+   "file": "072_mfa.mp3",
+   "group": "MF",
+   "prompt": "mfa"
+  },
+  "mfe": {
+   "file": "070_mfe.mp3",
+   "group": "MF",
+   "prompt": "mfe"
+  },
+  "mfi": {
+   "file": "068_mfi.mp3",
+   "group": "MF",
+   "prompt": "mfi"
+  },
+  "mfo": {
+   "file": "071_mfo.mp3",
+   "group": "MF",
+   "prompt": "mfo"
+  },
+  "mfu": {
+   "file": "069_mfu.mp3",
+   "group": "MF",
+   "prompt": "mfu"
+  },
+  "mfua": {
+   "file": "075_mfua.mp3",
+   "group": "MF",
+   "prompt": "mfua"
+  },
+  "mfue": {
+   "file": "073_mfue.mp3",
+   "group": "MF",
+   "prompt": "mfue"
+  },
+  "mfui": {
+   "file": "074_mfui.mp3",
+   "group": "MF",
+   "prompt": "mfui"
+  },
+  "mi": {
+   "file": "205_mi.mp3",
+   "group": "M",
+   "prompt": "mi"
+  },
+  "mia": {
+   "file": "212_mia.mp3",
+   "group": "M",
+   "prompt": "mia"
+  },
+  "mie": {
+   "file": "210_mie.mp3",
+   "group": "M",
+   "prompt": "mie"
+  },
+  "mio": {
+   "file": "211_mio.mp3",
+   "group": "M",
+   "prompt": "mio"
+  },
+  "miu": {
+   "file": "213_miu.mp3",
+   "group": "M",
+   "prompt": "miu"
+  },
+  "mo": {
+   "file": "208_mo.mp3",
+   "group": "M",
+   "prompt": "mo"
+  },
+  "mpa": {
+   "file": "233_mpa.mp3",
+   "group": "MP",
+   "prompt": "mpa"
+  },
+  "mpe": {
+   "file": "231_mpe.mp3",
+   "group": "MP",
+   "prompt": "mpe"
+  },
+  "mpi": {
+   "file": "229_mpi.mp3",
+   "group": "MP",
+   "prompt": "mpi"
+  },
+  "mpia": {
+   "file": "236_mpia.mp3",
+   "group": "MP",
+   "prompt": "mpia"
+  },
+  "mpie": {
+   "file": "234_mpie.mp3",
+   "group": "MP",
+   "prompt": "mpie"
+  },
+  "mpio": {
+   "file": "235_mpio.mp3",
+   "group": "MP",
+   "prompt": "mpio"
+  },
+  "mpiu": {
+   "file": "237_mpiu.mp3",
+   "group": "MP",
+   "prompt": "mpiu"
+  },
+  "mpo": {
+   "file": "232_mpo.mp3",
+   "group": "MP",
+   "prompt": "mpo"
+  },
+  "mpu": {
+   "file": "230_mpu.mp3",
+   "group": "MP",
+   "prompt": "mpu"
+  },
+  "mpua": {
+   "file": "240_mpua.mp3",
+   "group": "MP",
+   "prompt": "mpua"
+  },
+  "mpue": {
+   "file": "238_mpue.mp3",
+   "group": "MP",
+   "prompt": "mpue"
+  },
+  "mpui": {
+   "file": "239_mpui.mp3",
+   "group": "MP",
+   "prompt": "mpui"
+  },
+  "mu": {
+   "file": "206_mu.mp3",
+   "group": "M",
+   "prompt": "mu"
+  },
+  "mua": {
+   "file": "216_mua.mp3",
+   "group": "M",
+   "prompt": "mua"
+  },
+  "mue": {
+   "file": "214_mue.mp3",
+   "group": "M",
+   "prompt": "mue"
+  },
+  "mui": {
+   "file": "215_mui.mp3",
+   "group": "M",
+   "prompt": "mui"
+  },
+  "mva": {
+   "file": "176_mva.mp3",
+   "group": "MV",
+   "prompt": "mva"
+  },
+  "mve": {
+   "file": "174_mve.mp3",
+   "group": "MV",
+   "prompt": "mve"
+  },
+  "mvi": {
+   "file": "172_mvi.mp3",
+   "group": "MV",
+   "prompt": "mvi"
+  },
+  "mvio": {
+   "file": "177_mvio.mp3",
+   "group": "MV",
+   "prompt": "mvio"
+  },
+  "mvo": {
+   "file": "175_mvo.mp3",
+   "group": "MV",
+   "prompt": "mvo"
+  },
+  "mvu": {
+   "file": "173_mvu.mp3",
+   "group": "MV",
+   "prompt": "mvu"
+  },
+  "mvua": {
+   "file": "180_mvua.mp3",
+   "group": "MV",
+   "prompt": "mvua"
+  },
+  "mvue": {
+   "file": "178_mvue.mp3",
+   "group": "MV",
+   "prompt": "mvue"
+  },
+  "mvui": {
+   "file": "179_mvui.mp3",
+   "group": "MV",
+   "prompt": "mvui"
+  },
+  "mwa": {
+   "file": "321_mwa.mp3",
+   "group": "MW",
+   "prompt": "mwa"
+  },
+  "mwe": {
+   "file": "319_mwe.mp3",
+   "group": "MW",
+   "prompt": "mwe"
+  },
+  "mwi": {
+   "file": "317_mwi.mp3",
+   "group": "MW",
+   "prompt": "mwi"
+  },
+  "mwo": {
+   "file": "320_mwo.mp3",
+   "group": "MW",
+   "prompt": "mwo"
+  },
+  "mwu": {
+   "file": "318_mwu.mp3",
+   "group": "MW",
+   "prompt": "mwu"
+  },
+  "n'ka": {
+   "file": "262_nk-ntentia_a.mp3",
+   "group": "N'K",
+   "prompt": "nka"
+  },
+  "n'ke": {
+   "file": "260_nk-ntentia_e.mp3",
+   "group": "N'K",
+   "prompt": "nkhe"
+  },
+  "n'ki": {
+   "file": "258_nk-ntentia_i.mp3",
+   "group": "N'K",
+   "prompt": "nkhi"
+  },
+  "n'ko": {
+   "file": "261_nk-ntentia_o.mp3",
+   "group": "N'K",
+   "prompt": "nko"
+  },
+  "n'ku": {
+   "file": "259_nk-ntentia_u.mp3",
+   "group": "N'K",
+   "prompt": "nku"
+  },
+  "na": {
+   "file": "104_na.mp3",
+   "group": "N",
+   "prompt": "na"
+  },
+  "nda": {
+   "file": "080_nda.mp3",
+   "group": "ND",
+   "prompt": "nda"
+  },
+  "nde": {
+   "file": "078_nde.mp3",
+   "group": "ND",
+   "prompt": "nde"
+  },
+  "ndi": {
+   "file": "076_ndi.mp3",
+   "group": "ND",
+   "prompt": "ndi"
+  },
+  "ndia": {
+   "file": "083_ndia.mp3",
+   "group": "ND",
+   "prompt": "ndia"
+  },
+  "ndie": {
+   "file": "081_ndie.mp3",
+   "group": "ND",
+   "prompt": "ndie"
+  },
+  "ndio": {
+   "file": "082_ndio.mp3",
+   "group": "ND",
+   "prompt": "ndio"
+  },
+  "ndiu": {
+   "file": "084_ndiu.mp3",
+   "group": "ND",
+   "prompt": "ndiu"
+  },
+  "ndo": {
+   "file": "079_ndo.mp3",
+   "group": "ND",
+   "prompt": "ndo"
+  },
+  "ndu": {
+   "file": "077_ndu.mp3",
+   "group": "ND",
+   "prompt": "ndu"
+  },
+  "ndua": {
+   "file": "087_ndua.mp3",
+   "group": "ND",
+   "prompt": "ndua"
+  },
+  "ndue": {
+   "file": "085_ndue.mp3",
+   "group": "ND",
+   "prompt": "ndue"
+  },
+  "ndui": {
+   "file": "086_ndui.mp3",
+   "group": "ND",
+   "prompt": "ndui"
+  },
+  "ne": {
+   "file": "102_ne.mp3",
+   "group": "N",
+   "prompt": "ne"
+  },
+  "nga": {
+   "file": "092_nga.mp3",
+   "group": "NG",
+   "prompt": "ngha"
+  },
+  "nge": {
+   "file": "090_nge.mp3",
+   "group": "NG",
+   "prompt": "nghé"
+  },
+  "ngi": {
+   "file": "088_ngi.mp3",
+   "group": "NG",
+   "prompt": "nghi"
+  },
+  "ngia": {
+   "file": "095_ngia.mp3",
+   "group": "NG",
+   "prompt": "nghia"
+  },
+  "ngie": {
+   "file": "093_ngie.mp3",
+   "group": "NG",
+   "prompt": "nghie"
+  },
+  "ngio": {
+   "file": "094_ngio.mp3",
+   "group": "NG",
+   "prompt": "nghio"
+  },
+  "ngiu": {
+   "file": "096_ngiu.mp3",
+   "group": "NG",
+   "prompt": "nghiu"
+  },
+  "ngo": {
+   "file": "091_ngo.mp3",
+   "group": "NG",
+   "prompt": "ngho"
+  },
+  "ngu": {
+   "file": "089_ngu.mp3",
+   "group": "NG",
+   "prompt": "nghu"
+  },
+  "ngua": {
+   "file": "099_ngua.mp3",
+   "group": "NG",
+   "prompt": "nghua"
+  },
+  "ngue": {
+   "file": "097_ngue.mp3",
+   "group": "NG",
+   "prompt": "nghue"
+  },
+  "ngui": {
+   "file": "098_ngui.mp3",
+   "group": "NG",
+   "prompt": "nghui"
+  },
+  "ni": {
+   "file": "100_ni.mp3",
+   "group": "N",
+   "prompt": "ni"
+  },
+  "nia": {
+   "file": "107_nia.mp3",
+   "group": "N",
+   "prompt": "nia"
+  },
+  "nie": {
+   "file": "105_nie.mp3",
+   "group": "N",
+   "prompt": "nie"
+  },
+  "nio": {
+   "file": "106_nio.mp3",
+   "group": "N",
+   "prompt": "nio"
+  },
+  "niu": {
+   "file": "108_niu.mp3",
+   "group": "N",
+   "prompt": "niu"
+  },
+  "nka": {
+   "file": "245_nka.mp3",
+   "group": "NK",
+   "prompt": "nka"
+  },
+  "nke": {
+   "file": "243_nke.mp3",
+   "group": "NK",
+   "prompt": "nke"
+  },
+  "nki": {
+   "file": "241_nki.mp3",
+   "group": "NK",
+   "prompt": "nki"
+  },
+  "nkia": {
+   "file": "248_nkia.mp3",
+   "group": "NK",
+   "prompt": "ntshia"
+  },
+  "nkie": {
+   "file": "246_nkie.mp3",
+   "group": "NK",
+   "prompt": "nkie"
+  },
+  "nkio": {
+   "file": "247_nkio.mp3",
+   "group": "NK",
+   "prompt": "nkio"
+  },
+  "nkiu": {
+   "file": "249_nkiu.mp3",
+   "group": "NK",
+   "prompt": "nkiu"
+  },
+  "nko": {
+   "file": "244_nko.mp3",
+   "group": "NK",
+   "prompt": "nko"
+  },
+  "nku": {
+   "file": "242_nku.mp3",
+   "group": "NK",
+   "prompt": "nku"
+  },
+  "nkua": {
+   "file": "252_nkua.mp3",
+   "group": "NK",
+   "prompt": "nkua"
+  },
+  "nkue": {
+   "file": "250_nkue.mp3",
+   "group": "NK",
+   "prompt": "nkue"
+  },
+  "nkui": {
+   "file": "251_nkui.mp3",
+   "group": "NK",
+   "prompt": "nkui"
+  },
+  "nla": {
+   "file": "257_nla.mp3",
+   "group": "NL",
+   "prompt": "nla"
+  },
+  "nle": {
+   "file": "255_nle.mp3",
+   "group": "NL",
+   "prompt": "nle"
+  },
+  "nli": {
+   "file": "253_nli.mp3",
+   "group": "NL",
+   "prompt": "nli"
+  },
+  "nlo": {
+   "file": "256_nlo.mp3",
+   "group": "NL",
+   "prompt": "nlo"
+  },
+  "nlu": {
+   "file": "254_nlu.mp3",
+   "group": "NL",
+   "prompt": "nlu"
+  },
+  "no": {
+   "file": "103_no.mp3",
+   "group": "N",
+   "prompt": "no"
+  },
+  "nsa": {
+   "file": "164_nsa.mp3",
+   "group": "NS",
+   "prompt": "nsa"
+  },
+  "nse": {
+   "file": "162_nse.mp3",
+   "group": "NS",
+   "prompt": "nse"
+  },
+  "nsi": {
+   "file": "160_nsi.mp3",
+   "group": "NS",
+   "prompt": "tsii"
+  },
+  "nsia": {
+   "file": "167_nsia.mp3",
+   "group": "NS",
+   "prompt": "nsia"
+  },
+  "nsie": {
+   "file": "165_nsie.mp3",
+   "group": "NS",
+   "prompt": "nsie"
+  },
+  "nsio": {
+   "file": "166_nsio.mp3",
+   "group": "NS",
+   "prompt": "nsio"
+  },
+  "nsiu": {
+   "file": "168_nsiu.mp3",
+   "group": "NS",
+   "prompt": "nsiu"
+  },
+  "nso": {
+   "file": "163_nso.mp3",
+   "group": "NS",
+   "prompt": "nso"
+  },
+  "nsu": {
+   "file": "161_nsu.mp3",
+   "group": "NS",
+   "prompt": "nsu"
+  },
+  "nsua": {
+   "file": "171_nsua.mp3",
+   "group": "NS",
+   "prompt": "nsua"
+  },
+  "nsue": {
+   "file": "169_nsue.mp3",
+   "group": "NS",
+   "prompt": "nsue"
+  },
+  "nsui": {
+   "file": "170_nsui.mp3",
+   "group": "NS",
+   "prompt": "nsui"
+  },
+  "nta": {
+   "file": "152_nta.mp3",
+   "group": "NT",
+   "prompt": "nta"
+  },
+  "nte": {
+   "file": "150_nte.mp3",
+   "group": "NT",
+   "prompt": "nte"
+  },
+  "nti": {
+   "file": "148_nti.mp3",
+   "group": "NT",
+   "prompt": "nti"
+  },
+  "ntia": {
+   "file": "155_ntia.mp3",
+   "group": "NT",
+   "prompt": "ntia"
+  },
+  "ntie": {
+   "file": "153_ntie.mp3",
+   "group": "NT",
+   "prompt": "ntie"
+  },
+  "ntio": {
+   "file": "154_ntio.mp3",
+   "group": "NT",
+   "prompt": "ntio"
+  },
+  "ntiu": {
+   "file": "156_ntiu.mp3",
+   "group": "NT",
+   "prompt": "ntiu"
+  },
+  "nto": {
+   "file": "151_nto.mp3",
+   "group": "NT",
+   "prompt": "nto"
+  },
+  "ntu": {
+   "file": "149_ntu.mp3",
+   "group": "NT",
+   "prompt": "ntu"
+  },
+  "ntua": {
+   "file": "159_ntua.mp3",
+   "group": "NT",
+   "prompt": "ntua"
+  },
+  "ntue": {
+   "file": "157_ntue.mp3",
+   "group": "NT",
+   "prompt": "ntue"
+  },
+  "ntui": {
+   "file": "158_ntui.mp3",
+   "group": "NT",
+   "prompt": "ntui"
+  },
+  "nu": {
+   "file": "101_nu.mp3",
+   "group": "N",
+   "prompt": "nu"
+  },
+  "nua": {
+   "file": "111_nua.mp3",
+   "group": "N",
+   "prompt": "nua"
+  },
+  "nue": {
+   "file": "109_nue.mp3",
+   "group": "N",
+   "prompt": "nue"
+  },
+  "nui": {
+   "file": "110_nui.mp3",
+   "group": "N",
+   "prompt": "nui"
+  },
+  "nya": {
+   "file": "307_nya.mp3",
+   "group": "NY",
+   "prompt": "nya"
+  },
+  "nye": {
+   "file": "305_nye.mp3",
+   "group": "NY",
+   "prompt": "nyee"
+  },
+  "nyi": {
+   "file": "303_nyi.mp3",
+   "group": "NY",
+   "prompt": "nyi"
+  },
+  "nyo": {
+   "file": "306_nyo.mp3",
+   "group": "NY",
+   "prompt": "nyo"
+  },
+  "nyu": {
+   "file": "304_nyu.mp3",
+   "group": "NY",
+   "prompt": "nyu"
+  },
+  "nza": {
+   "file": "312_nza.mp3",
+   "group": "NZ",
+   "prompt": "nza"
+  },
+  "nze": {
+   "file": "310_nze.mp3",
+   "group": "NZ",
+   "prompt": "nze"
+  },
+  "nzi": {
+   "file": "308_nzi.mp3",
+   "group": "NZ",
+   "prompt": "nzi"
+  },
+  "nzia": {
+   "file": "315_nzia.mp3",
+   "group": "NZ",
+   "prompt": "nzia"
+  },
+  "nzie": {
+   "file": "313_nzie.mp3",
+   "group": "NZ",
+   "prompt": "nzie"
+  },
+  "nzio": {
+   "file": "314_nzio.mp3",
+   "group": "NZ",
+   "prompt": "nzio"
+  },
+  "nziu": {
+   "file": "316_nziu.mp3",
+   "group": "NZ",
+   "prompt": "nziu"
+  },
+  "nzo": {
+   "file": "311_nzo.mp3",
+   "group": "NZ",
+   "prompt": "nzo"
+  },
+  "nzu": {
+   "file": "309_nzu.mp3",
+   "group": "NZ",
+   "prompt": "nzu"
+  },
+  "o": {
+   "file": "004_o.mp3",
+   "group": "BISIMBA",
+   "prompt": "o"
+  },
+  "pa": {
+   "file": "221_pa.mp3",
+   "group": "P",
+   "prompt": "pa"
+  },
+  "pe": {
+   "file": "219_pe.mp3",
+   "group": "P",
+   "prompt": "pe"
+  },
+  "pi": {
+   "file": "217_pi.mp3",
+   "group": "P",
+   "prompt": "pii"
+  },
+  "pia": {
+   "file": "224_pia.mp3",
+   "group": "P",
+   "prompt": "pia"
+  },
+  "pie": {
+   "file": "222_pie.mp3",
+   "group": "P",
+   "prompt": "pie"
+  },
+  "pio": {
+   "file": "223_pio.mp3",
+   "group": "P",
+   "prompt": "pio"
+  },
+  "piu": {
+   "file": "225_piu.mp3",
+   "group": "P",
+   "prompt": "piu"
+  },
+  "po": {
+   "file": "220_po.mp3",
+   "group": "P",
+   "prompt": "po"
+  },
+  "pu": {
+   "file": "218_pu.mp3",
+   "group": "P",
+   "prompt": "pu"
+  },
+  "pua": {
+   "file": "228_pua.mp3",
+   "group": "P",
+   "prompt": "pua"
+  },
+  "pue": {
+   "file": "226_pue.mp3",
+   "group": "P",
+   "prompt": "pue"
+  },
+  "pui": {
+   "file": "227_pui.mp3",
+   "group": "P",
+   "prompt": "pui"
+  },
+  "ra": {
+   "file": "275_ra.mp3",
+   "group": "R",
+   "prompt": "ra"
+  },
+  "re": {
+   "file": "273_re.mp3",
+   "group": "R",
+   "prompt": "re"
+  },
+  "ri": {
+   "file": "271_ri.mp3",
+   "group": "R",
+   "prompt": "ri"
+  },
+  "ro": {
+   "file": "274_ro.mp3",
+   "group": "R",
+   "prompt": "ro"
+  },
+  "ru": {
+   "file": "272_ru.mp3",
+   "group": "R",
+   "prompt": "ru"
+  },
+  "rua": {
+   "file": "278_rua.mp3",
+   "group": "R",
+   "prompt": "rua"
+  },
+  "rue": {
+   "file": "276_rue.mp3",
+   "group": "R",
+   "prompt": "rue"
+  },
+  "rui": {
+   "file": "277_rui.mp3",
+   "group": "R",
+   "prompt": "rui"
+  },
+  "sa": {
+   "file": "116_sa.mp3",
+   "group": "S",
+   "prompt": "sa"
+  },
+  "se": {
+   "file": "114_se.mp3",
+   "group": "S",
+   "prompt": "se"
+  },
+  "sha": {
+   "file": "326_sha.mp3",
+   "group": "SH",
+   "prompt": "cha"
+  },
+  "she": {
+   "file": "324_she.mp3",
+   "group": "SH",
+   "prompt": "che"
+  },
+  "shi": {
+   "file": "322_shi.mp3",
+   "group": "SH",
+   "prompt": "chi"
+  },
+  "sho": {
+   "file": "325_sho.mp3",
+   "group": "SH",
+   "prompt": "cho"
+  },
+  "shu": {
+   "file": "323_shu.mp3",
+   "group": "SH",
+   "prompt": "chu"
+  },
+  "shua": {
+   "file": "329_shua.mp3",
+   "group": "SH",
+   "prompt": "chua"
+  },
+  "shue": {
+   "file": "327_shue.mp3",
+   "group": "SH",
+   "prompt": "chue"
+  },
+  "shui": {
+   "file": "328_shui.mp3",
+   "group": "SH",
+   "prompt": "chui"
+  },
+  "si": {
+   "file": "112_si.mp3",
+   "group": "S",
+   "prompt": "si"
+  },
+  "sia": {
+   "file": "119_sia.mp3",
+   "group": "S",
+   "prompt": "sia"
+  },
+  "sie": {
+   "file": "117_sie.mp3",
+   "group": "S",
+   "prompt": "sie"
+  },
+  "sio": {
+   "file": "118_sio.mp3",
+   "group": "S",
+   "prompt": "sio"
+  },
+  "siu": {
+   "file": "120_siu.mp3",
+   "group": "S",
+   "prompt": "siu"
+  },
+  "so": {
+   "file": "115_so.mp3",
+   "group": "S",
+   "prompt": "so"
+  },
+  "su": {
+   "file": "113_su.mp3",
+   "group": "S",
+   "prompt": "su"
+  },
+  "sua": {
+   "file": "123_sua.mp3",
+   "group": "S",
+   "prompt": "sua"
+  },
+  "sue": {
+   "file": "121_sue.mp3",
+   "group": "S",
+   "prompt": "sue"
+  },
+  "sui": {
+   "file": "122_sui.mp3",
+   "group": "S",
+   "prompt": "sui"
+  },
+  "ta": {
+   "file": "140_ta.mp3",
+   "group": "T",
+   "prompt": "ta"
+  },
+  "te": {
+   "file": "138_te.mp3",
+   "group": "T",
+   "prompt": "te"
+  },
+  "ti": {
+   "file": "136_ti.mp3",
+   "group": "T",
+   "prompt": "tii"
+  },
+  "tia": {
+   "file": "143_tia.mp3",
+   "group": "T",
+   "prompt": "tia"
+  },
+  "tie": {
+   "file": "141_tie.mp3",
+   "group": "T",
+   "prompt": "tie"
+  },
+  "tio": {
+   "file": "142_tio.mp3",
+   "group": "T",
+   "prompt": "tio"
+  },
+  "tiu": {
+   "file": "144_tiu.mp3",
+   "group": "T",
+   "prompt": "tiu"
+  },
+  "to": {
+   "file": "139_to.mp3",
+   "group": "T",
+   "prompt": "to"
+  },
+  "tsha": {
+   "file": "342_tsha.mp3",
+   "group": "TSH",
+   "prompt": "tsha"
+  },
+  "tshe": {
+   "file": "340_tshe.mp3",
+   "group": "TSH",
+   "prompt": "tshe"
+  },
+  "tshi": {
+   "file": "338_tshi.mp3",
+   "group": "TSH",
+   "prompt": "tshi"
+  },
+  "tsho": {
+   "file": "341_tsho.mp3",
+   "group": "TSH",
+   "prompt": "tsho"
+  },
+  "tshu": {
+   "file": "339_tshu.mp3",
+   "group": "TSH",
+   "prompt": "tshu"
+  },
+  "tshua": {
+   "file": "345_tshua.mp3",
+   "group": "TSH",
+   "prompt": "tshua"
+  },
+  "tshue": {
+   "file": "343_tshue.mp3",
+   "group": "TSH",
+   "prompt": "tshue"
+  },
+  "tshui": {
+   "file": "344_tshui.mp3",
+   "group": "TSH",
+   "prompt": "tshui"
+  },
+  "tu": {
+   "file": "137_tu.mp3",
+   "group": "T",
+   "prompt": "tu"
+  },
+  "tua": {
+   "file": "147_tua.mp3",
+   "group": "T",
+   "prompt": "tua"
+  },
+  "tue": {
+   "file": "145_tue.mp3",
+   "group": "T",
+   "prompt": "tue"
+  },
+  "tui": {
+   "file": "146_tui.mp3",
+   "group": "T",
+   "prompt": "tui"
+  },
+  "u": {
+   "file": "002_u.mp3",
+   "group": "BISIMBA",
+   "prompt": "u"
+  },
+  "ua": {
+   "file": "012_ua.mp3",
+   "group": "BISIMBA",
+   "prompt": "ua"
+  },
+  "ue": {
+   "file": "010_ue.mp3",
+   "group": "BISIMBA",
+   "prompt": "ue"
+  },
+  "ui": {
+   "file": "011_ui.mp3",
+   "group": "BISIMBA",
+   "prompt": "ui"
+  },
+  "va": {
+   "file": "128_va.mp3",
+   "group": "V",
+   "prompt": "va"
+  },
+  "ve": {
+   "file": "126_ve.mp3",
+   "group": "V",
+   "prompt": "ve"
+  },
+  "vi": {
+   "file": "124_vi.mp3",
+   "group": "V",
+   "prompt": "vi"
+  },
+  "via": {
+   "file": "131_via.mp3",
+   "group": "V",
+   "prompt": "via"
+  },
+  "vie": {
+   "file": "129_vie.mp3",
+   "group": "V",
+   "prompt": "vie"
+  },
+  "vio": {
+   "file": "130_vio.mp3",
+   "group": "V",
+   "prompt": "vio"
+  },
+  "viu": {
+   "file": "132_viu.mp3",
+   "group": "V",
+   "prompt": "viu"
+  },
+  "vo": {
+   "file": "127_vo.mp3",
+   "group": "V",
+   "prompt": "vo"
+  },
+  "vu": {
+   "file": "125_vu.mp3",
+   "group": "V",
+   "prompt": "vu"
+  },
+  "vua": {
+   "file": "135_vua.mp3",
+   "group": "V",
+   "prompt": "vua"
+  },
+  "vue": {
+   "file": "133_vue.mp3",
+   "group": "V",
+   "prompt": "vue"
+  },
+  "vui": {
+   "file": "134_vui.mp3",
+   "group": "V",
+   "prompt": "vui"
+  },
+  "wa": {
+   "file": "267_wa.mp3",
+   "group": "W",
+   "prompt": "ouaa"
+  },
+  "we": {
+   "file": "265_we.mp3",
+   "group": "W",
+   "prompt": "ouè"
+  },
+  "wi": {
+   "file": "263_wi.mp3",
+   "group": "W",
+   "prompt": "oui"
+  },
+  "wo": {
+   "file": "266_wo.mp3",
+   "group": "W",
+   "prompt": "ouo"
+  },
+  "wu": {
+   "file": "264_wu.mp3",
+   "group": "W",
+   "prompt": "ouou"
+  },
+  "wua": {
+   "file": "270_wua.mp3",
+   "group": "W",
+   "prompt": "ououa"
+  },
+  "wue": {
+   "file": "268_wue.mp3",
+   "group": "W",
+   "prompt": "ououe"
+  },
+  "wui": {
+   "file": "269_wui.mp3",
+   "group": "W",
+   "prompt": "ououi"
+  },
+  "ya": {
+   "file": "295_ya.mp3",
+   "group": "Y",
+   "prompt": "ya"
+  },
+  "ye": {
+   "file": "293_ye.mp3",
+   "group": "Y",
+   "prompt": "ye"
+  },
+  "yi": {
+   "file": "291_yi.mp3",
+   "group": "Y",
+   "prompt": "yi"
+  },
+  "yia": {
+   "file": "298_yia.mp3",
+   "group": "Y",
+   "prompt": "yia"
+  },
+  "yie": {
+   "file": "296_yie.mp3",
+   "group": "Y",
+   "prompt": "yie"
+  },
+  "yio": {
+   "file": "297_yio.mp3",
+   "group": "Y",
+   "prompt": "yio"
+  },
+  "yiu": {
+   "file": "299_yiu.mp3",
+   "group": "Y",
+   "prompt": "yiu"
+  },
+  "yo": {
+   "file": "294_yo.mp3",
+   "group": "Y",
+   "prompt": "yo"
+  },
+  "yu": {
+   "file": "292_yu.mp3",
+   "group": "Y",
+   "prompt": "yu"
+  },
+  "yua": {
+   "file": "302_yua.mp3",
+   "group": "Y",
+   "prompt": "yua"
+  },
+  "yue": {
+   "file": "300_yue.mp3",
+   "group": "Y",
+   "prompt": "yue"
+  },
+  "yui": {
+   "file": "301_yui.mp3",
+   "group": "Y",
+   "prompt": "yui"
+  },
+  "za": {
+   "file": "283_za.mp3",
+   "group": "Z",
+   "prompt": "za"
+  },
+  "ze": {
+   "file": "281_ze.mp3",
+   "group": "Z",
+   "prompt": "ze"
+  },
+  "zi": {
+   "file": "279_zi.mp3",
+   "group": "Z",
+   "prompt": "zi"
+  },
+  "zia": {
+   "file": "286_zia.mp3",
+   "group": "Z",
+   "prompt": "zia"
+  },
+  "zie": {
+   "file": "284_zie.mp3",
+   "group": "Z",
+   "prompt": "zie"
+  },
+  "zio": {
+   "file": "285_zio.mp3",
+   "group": "Z",
+   "prompt": "zio"
+  },
+  "ziu": {
+   "file": "287_ziu.mp3",
+   "group": "Z",
+   "prompt": "ziu"
+  },
+  "zo": {
+   "file": "282_zo.mp3",
+   "group": "Z",
+   "prompt": "zo"
+  },
+  "zu": {
+   "file": "280_zu.mp3",
+   "group": "Z",
+   "prompt": "zu"
+  },
+  "zua": {
+   "file": "290_zua.mp3",
+   "group": "Z",
+   "prompt": "zua"
+  },
+  "zue": {
+   "file": "288_zue.mp3",
+   "group": "Z",
+   "prompt": "zue"
+  },
+  "zui": {
+   "file": "289_zui.mp3",
+   "group": "Z",
+   "prompt": "zui"
+  }
+ },
+ "count": 353,
+ "sampleRateHint": "44100",
+ "version": 1
+}

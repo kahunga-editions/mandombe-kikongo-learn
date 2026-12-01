@@ -1,7 +1,8 @@
-import { useState, useRef, useCallback, useMemo } from "react";
+import { useState, useRef, useCallback, useMemo, useEffect } from "react";
 import { Volume2, VolumeX, Loader2 } from "lucide-react";
 import { lariToIpa } from "@/lib/g2p";
 import { processLariText } from "@/lib/lari-phonetic-engine";
+import { speakLariWord, stopLariSpeech } from "@/lib/lariSyllableEngine";
 import {
   Tooltip,
   TooltipContent,
@@ -86,12 +87,26 @@ const MandombeSpeaker = ({ lariText, className = "" }: MandombeSpeakerProps) => 
       await audio.play();
     } catch (err) {
       console.error("TTS error:", err);
+      // L'enregistrement « mot entier » est indisponible : on tente les
+      // clips de syllabes stockés sur le site (aucune voix de remplacement).
+      setIsLoading(false);
+      setIsPlaying(true);
+      const local = await speakLariWord(lariText);
       setIsPlaying(false);
-      setHasError(true);
+      if (!local.ok) {
+        console.warn("Syllabes locales indisponibles:", local.reason, local.detail ?? "");
+        setHasError(true);
+      }
     } finally {
       setIsLoading(false);
     }
   }, [lariText, isLoading, isPlaying]);
+
+  // Un changement de mot ou de page arrête la lecture en cours.
+  useEffect(() => {
+    stopLariSpeech();
+    return () => stopLariSpeech();
+  }, [lariText]);
 
   return (
     <TooltipProvider>
