@@ -2,7 +2,7 @@ import json,re
 inv=json.load(open('/root/vc/rebuild/inventory.json'))
 src={re.sub(r"[^a-z ]"," ",k.lower()).split().__str__() for k in json.load(open('/dev-server/scripts/lari-recording-sources.json'))}
 V='aeiou'
-def norm(t): return re.sub(r"[^a-z ]"," ",t.lower().replace('é','e').replace('è','e')).split()
+def norm(t): return re.sub(r"[^a-z ]"," ",t.replace("\\n"," ").lower().replace('é','e').replace('è','e')).split()
 def syl(w):
     out=[];cur=''
     for c in w:

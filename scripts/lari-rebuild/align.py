@@ -3,7 +3,7 @@ from pathlib import Path
 torch.set_num_threads(2)
 b=torchaudio.pipelines.MMS_FA; model=b.get_model(with_star=False); tok=b.get_tokenizer(); al=b.get_aligner()
 src=json.load(open('/dev-server/scripts/lari-recording-sources.json'))
-def norm(t): return re.sub(r"[^a-z ]"," ",t.lower().replace('é','e').replace('è','e')).split()
+def norm(t): return re.sub(r"[^a-z ]"," ",t.replace("\\n"," ").lower().replace('é','e').replace('è','e')).split()
 inv=[]
 for text,path in src.items():
     f=Path('/root/vc/orig')/Path(path).name
