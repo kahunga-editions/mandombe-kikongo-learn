@@ -3,6 +3,7 @@ import { Volume2, VolumeX, Loader2 } from "lucide-react";
 import { lariToIpa } from "@/lib/g2p";
 import { processLariText } from "@/lib/lari-phonetic-engine";
 import { speakLariWord, stopLariSpeech } from "@/lib/lariSyllableEngine";
+import { findPhraseRecording } from "@/lib/lariPhraseRecordings";
 import {
   Tooltip,
   TooltipContent,
@@ -49,6 +50,20 @@ const MandombeSpeaker = ({ lariText, className = "" }: MandombeSpeakerProps) => 
 
 
     try {
+      // 1. Enregistrement réel conservé sur le site (prioritaire).
+      const recorded = await findPhraseRecording(lariText);
+      if (recorded) {
+        audioCache.set(cacheKey, recorded);
+        const audio = new Audio(recorded);
+        audioRef.current = audio;
+        setIsLoading(false);
+        setIsPlaying(true);
+        audio.onended = () => setIsPlaying(false);
+        audio.onerror = () => setIsPlaying(false);
+        await audio.play();
+        return;
+      }
+
       const response = await fetch(
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/tts-lari-cached`,
         {

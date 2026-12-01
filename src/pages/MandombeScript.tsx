@@ -448,7 +448,7 @@ const MandombeScript = () => {
           {/* Header */}
           <div className="text-center mb-12">
             <div className="mb-6">
-              <p className="font-mandombe text-3xl md:text-4xl text-gold mb-2 block">Nsonokono Mandombe</p>
+              <p className="font-mandombe text-3xl md:text-4xl leading-[1.8] py-2 text-gold mb-2 block">Nsonokono Mandombe</p>
             </div>
             <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6" />
             <p className="text-gold/70 font-body text-xs tracking-[0.35em] uppercase mb-4">
@@ -522,13 +522,13 @@ const MandombeScript = () => {
                 <button
                   key={`${s.label}-${idx}`}
                   onClick={() => setSelectedGlyph(s)}
-                  className={`flex flex-col items-center gap-1 p-2.5 rounded-xl border-2 transition-all min-w-[64px] ${
+                  className={`flex flex-col items-center gap-1.5 px-2.5 py-3 rounded-xl border-2 transition-all min-w-[64px] min-h-[84px] ${
                     selectedGlyph.label === s.label && selectedGlyph.glyph === s.glyph
                       ? "border-primary bg-primary/5 shadow-md"
                       : "border-border hover:border-primary/30 bg-card"
                   }`}
                 >
-                  <span className="font-mandombe text-2xl text-gold leading-none">{s.glyph}</span>
+                  <span className="font-mandombe text-2xl text-gold leading-none block h-8" style={{ transform: "translateY(-2em)" }}>{s.glyph}</span>
                   <span className="text-[10px] font-bold text-foreground">{s.label}</span>
                 </button>
               ))}
@@ -539,8 +539,8 @@ const MandombeScript = () => {
               {/* Glyph display */}
               <div className="bg-card rounded-2xl border border-border p-8 flex flex-col items-center justify-center">
                 <p className="text-xs text-muted-foreground uppercase tracking-widest mb-4">{t("mandombe.reference")}</p>
-                <div className="w-48 h-48 flex items-center justify-center bg-cream dark:bg-background rounded-xl border border-border mb-6">
-                  <span className="font-mandombe text-[120px] text-foreground leading-none">{selectedGlyph.glyph}</span>
+                <div className="w-52 h-52 p-4 overflow-hidden flex items-center justify-center bg-cream dark:bg-background rounded-xl border border-border mb-6">
+                  <span className="font-mandombe text-[96px] text-foreground leading-none block" style={{ transform: "translateY(-1.08em)" }}>{selectedGlyph.glyph}</span>
                 </div>
                 <p className="font-display text-2xl font-bold text-foreground mb-1">{selectedGlyph.label}</p>
                 {selectedGlyph.example && (
@@ -551,7 +551,7 @@ const MandombeScript = () => {
                         <p className="font-semibold text-foreground">{selectedGlyph.example}</p>
                         <p className="text-sm text-muted-foreground">{selectedGlyph.meaning}</p>
                       </div>
-                      <span className="font-mandombe text-2xl text-gold">{selectedGlyph.exampleMandombe}</span>
+                      <span className="font-mandombe text-2xl leading-[1.8] py-1 text-gold">{selectedGlyph.exampleMandombe}</span>
                     </div>
                   </div>
                 )}
@@ -585,7 +585,7 @@ const MandombeScript = () => {
                     className="bg-card rounded-xl border border-border p-4 text-center hover:border-primary/30 transition-colors cursor-pointer"
                     onClick={() => setSelectedGlyph(s)}
                   >
-                    <p className="font-mandombe text-2xl text-gold mb-1">{s.exampleMandombe}</p>
+                    <p className="font-mandombe text-2xl leading-[1.8] py-1 text-gold mb-2">{s.exampleMandombe}</p>
                     <p className="font-semibold text-sm text-foreground">{s.example}</p>
                     <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{s.meaning}</p>
                   </div>

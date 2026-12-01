@@ -1,6 +1,9 @@
 # Roadmap
 
 ## En cours
+- [x] Cadrer tous les glyphes de la page Mandombe (référence, boutons, exemples)
+- [x] Copier sur le site les enregistrements du tableau (131 sur 137) et les jouer en priorité
+- [ ] 6 enregistrements du tableau non copiés (fichiers Drive privés ou supprimés) — attend leur partage public
 - [x] Préparer le guide d'indépendance vocale et la checklist des 353 syllabes
 - [x] Installer le moteur de voix local : manifeste des 353 clips, découpeur syllabique, lecture dans le navigateur
 - [ ] Déposer les 353 clips MP3 dans `public/audio/lari/syllables/` — bloqué : aucune voix disponible (ElevenLabs en 402) et aucun enregistrement humain fourni
