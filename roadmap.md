@@ -1,6 +1,9 @@
 # Roadmap
 
 ## En cours
+- [x] Reconstruire 10 phrases manquantes du traducteur a partir des enregistrements (mots entiers, sinon syllabes) — scripts/lari-rebuild
+- [ ] Conversion des 10 phrases en voix Mbuta Matondo et depot dans Files — en cours
+- [ ] Ecoute et validation par l'autrice avant tout remplacement sur le site ; 203 mots a enregistrer (words-to-record.csv)
 - [x] Etendre la collection convertie Mbuta Matondo a tous les lecteurs du site ; retirer les appels TTS commerciaux et les voix sources publiques ; tests et lecture connectee verifies
 - [ ] Completer la couverture vocale du dictionnaire, des lecons, des traductions et du Professeur — attend les references de prononciation manquantes ou un moteur TTS Lari valide et independant
 - [x] Corriger les chemins des sources de conversion Mbuta Matondo et verifier une conversion reelle

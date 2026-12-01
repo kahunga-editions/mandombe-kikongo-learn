@@ -8,3 +8,5 @@
 - All speech players use `src/lib/mbutaVoice.ts` and the language-keyed converted-only catalogue in `public/audio/mbuta/manifest.json`; missing recordings surface unavailable audio, never remote TTS or another speaker, to keep voice identity and pronunciation consistent.
 - The Masono Mandombe font has a very tall ascent with ink sitting on the baseline; glyphs in fixed boxes need `leading-none` plus an upward translateY (measured, ~1.08em at large sizes) to sit centred, otherwise they fall out of their frame.
 - Converted speech is uploaded as immutable asset pointers by `scripts/install-mbuta-audio.py`; human sources and their mapping stay outside public media so publication cannot expose pronunciation-reference voices.
+
+- Missing Lari speech is rebuilt offline by `scripts/lari-rebuild/` (MMS forced alignment of the reference recordings, whole-word reuse first, syllable splicing otherwise, then Seed-VC into Mbuta Matondo); never installed on the site before the author approves samples, so no unvalidated pronunciation ships.
