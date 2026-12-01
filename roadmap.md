@@ -1,6 +1,9 @@
 # Roadmap
 
 ## En cours
+- [x] Corriger les chemins des sources de conversion Mbuta Matondo et verifier une conversion reelle
+- [ ] Terminer les trois lots de conversion des 136 sources en voix Mbuta Matondo — traitements en cours
+- [ ] Installer uniquement les fichiers convertis permanents et verifier leur lecture dans le site — attend la fin des conversions
 - [x] Cadrer tous les glyphes de la page Mandombe (référence, boutons, exemples)
 - [x] Copier sur le site les enregistrements du tableau (131 sur 137) et les jouer en priorité
 - [ ] 6 enregistrements du tableau non copiés (fichiers Drive privés ou supprimés) — attend leur partage public
