@@ -1,4 +1,4 @@
-# Bien cadrer le glyphe de référence (page Mandombe)
+# Bien cadrer tous les glyphes (page Mandombe)
 
 ## Problème constaté
 Dans la carte « Glyphe de référence », le glyphe est affiché très grand dans un cadre carré fixe, avec un interligne serré. La police Mandombe dépasse vers le haut et le bas, donc le glyphe sort du cadre.
@@ -8,12 +8,16 @@ Dans la carte « Glyphe de référence », le glyphe est affiché très grand da
 - Le cadre restera carré et grand ; le glyphe restera le texte le plus visible de la carte.
 - Rien d'autre ne change sur la page (exemple, zone de tracé, liste des signes).
 
+## Tous les glyphes de la page
+- Titre Mandombe en haut, boutons de la liste des signes, glyphe de référence, mot d'exemple, cartes d'exemples en bas : chaque glyphe a sa propre ligne, assez d'espace en haut et en bas, et reste dans sa case.
+
 ## Vérification
 - Capture de la page Mandombe sur plusieurs signes (dont les plus hauts) sur ordinateur et téléphone : le glyphe ne touche ni ne dépasse le bord du cadre.
 
 ## Détails techniques
 - Fichier : `src/pages/MandombeScript.tsx`, bloc lignes ~542-544.
 - Remplacer `leading-none` par un interligne adapté à la police (ex. `leading-[1.6]`), réduire la taille à environ `text-[88px]`, ajouter un peu de marge interne au cadre (`p-4`) et `overflow-hidden` en dernier recours, avec `w-52 h-52`.
+- Autres lignes : 451, 531, 554, 588 — remplacer `leading-none`/interligne par défaut par un interligne large (~1.6–1.8), hauteur minimale des boutons de signes augmentée, pas de recouvrement avec le latin.
 - Ajuster la taille après capture réelle si un glyphe dépasse encore.
 
 ---
