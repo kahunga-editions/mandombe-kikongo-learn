@@ -84,6 +84,7 @@ const Navbar = () => {
                 <>
                   <span className="text-xs bg-gold/20 text-gold px-2 py-1 rounded-full font-semibold">Admin</span>
                   <a href="/admin/corrections" className="text-xs text-gold/70 hover:text-gold transition-colors font-medium">Corrections</a>
+                  <a href="/admin/studio" className="text-xs text-gold/70 hover:text-gold transition-colors font-medium">Studio</a>
                 </>
               )}
               {(
