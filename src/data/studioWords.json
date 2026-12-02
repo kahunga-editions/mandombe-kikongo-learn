@@ -1,0 +1,552 @@
+[
+{
+"word": "wiri",
+"blocked": 4,
+"example": "Kua wiri?"
+},
+{
+"word": "kipo",
+"blocked": 4,
+"example": "Kipo kia tatu"
+},
+{
+"word": "nti",
+"blocked": 4,
+"example": "N'ti wu ba dia kua mbutu ba losa matari. |N'ti wu ba dia kua mbutu ba losa matadi. |Muti wu ba dia kua mbutu ba losa matadi."
+},
+{
+"word": "tshindongo",
+"blocked": 3,
+"example": "tshindongo, tshindongo tsha bakala"
+},
+{
+"word": "nsona",
+"blocked": 3,
+"example": "Ngo ni Ntangu ya mahazanza Nsona."
+},
+{
+"word": "djoka",
+"blocked": 3,
+"example": "djoka | vikuna | yandula"
+},
+{
+"word": "nsonokono",
+"blocked": 3,
+"example": "buku dia nsonokono"
+},
+{
+"word": "mpashi",
+"blocked": 3,
+"example": "Wa muana bakala wu ta ta kue nduku andi mpashi za sala salu kia nzo mikanda.| Wa muana bakala wu ta ta kue nduku andi mpashi ji ka ta mona mu longoka."
+},
+{
+"word": "nsoneka",
+"blocked": 3,
+"example": "Nsoneka diambu diambu mu  Kikongo Lari."
+},
+{
+"word": "mpamba",
+"blocked": 3,
+"example": "Mfulu ya mpamba"
+},
+{
+"word": "tsho",
+"blocked": 3,
+"example": "Eha nturidi tsho."
+},
+{
+"word": "mpe",
+"blocked": 3,
+"example": "wa tomo zolo mpe."
+},
+{
+"word": "matondo",
+"blocked": 3,
+"example": "Matondo ma mingi"
+},
+{
+"word": "mankondi",
+"blocked": 3,
+"example": "Ni buna! Manga na mankondi zololo sumba."
+},
+{
+"word": "mpangi",
+"blocked": 3,
+"example": "Mpangi na yaya ba lembolo zabana ba tele ti : \" ta longoka Kikongo Lari\"."
+},
+{
+"word": "ndombi",
+"blocked": 2,
+"example": "Eumélanine ni yandi hana n'kanda wa ndombi. | N'kanda wa ndombi, eumelanine hana wo."
+},
+{
+"word": "mbevo",
+"blocked": 2,
+"example": "Bandakana mbevo, ni die kia nsangani zi ka sisa aka."
+},
+{
+"word": "vinza",
+"blocked": 2,
+"example": "Mu vinza, ba mvinza dio."
+},
+{
+"word": "mvimba",
+"blocked": 2,
+"example": "Mutoto wa mvimba | Ha ntoto wa n'kaka | Ha ntoto wa mukaka | mutoto wa mukaka"
+},
+{
+"word": "muendo",
+"blocked": 2,
+"example": "Muendo na nkala nzololo."
+},
+{
+"word": "nkokela",
+"blocked": 2,
+"example": "Bantu bole ba buabane mu nkokela. Nsoneka mu mvutu tanu mi ba lendi tesana. Bonga mambu me mu malongi ma ntete."
+},
+{
+"word": "dionsoni",
+"blocked": 2,
+"example": "Ka ba kutikidi a kati dia dionsoni ko."
+},
+{
+"word": "kwenda",
+"blocked": 2,
+"example": "Ka ni kwenda ku mbaji ya mipepe ko."
+},
+{
+"word": "dinkondi",
+"blocked": 2,
+"example": "tshibula tsha dinkondi"
+},
+{
+"word": "tshivianguviangu",
+"blocked": 2,
+"example": "tshivianguviangu, kivianguviangu"
+},
+{
+"word": "kintinu",
+"blocked": 2,
+"example": "Kintinu|bintinu"
+},
+{
+"word": "mpila",
+"blocked": 2,
+"example": "Mpila ya vutula matondo"
+},
+{
+"word": "nsonso",
+"blocked": 2,
+"example": "Nsonokono ku kua ze? | Nsonso kua zena?"
+},
+{
+"word": "linzolo",
+"blocked": 2,
+"example": "Ku Linzolo ba tunga?| Ku Linzolo ba kue ba?"
+},
+{
+"word": "tshipo",
+"blocked": 2,
+"example": "tshipo tsha ntete|kipo kia ntete"
+},
+{
+"word": "hunga",
+"blocked": 1,
+"example": "hunga ka ta hunga"
+},
+{
+"word": "ndje",
+"blocked": 1,
+"example": "Nzololo ndje na nua buaubu."
+},
+{
+"word": "mujija",
+"blocked": 1,
+"example": "Mamba tioji me. | mamba mujija me."
+},
+{
+"word": "jua",
+"blocked": 1,
+"example": "kuakwa | jua kuonso"
+},
+{
+"word": "kuakwa",
+"blocked": 1,
+"example": "kuakwa | jua kuonso"
+},
+{
+"word": "kuonso",
+"blocked": 1,
+"example": "kuakwa | jua kuonso"
+},
+{
+"word": "mfizi",
+"blocked": 1,
+"example": "langalakani | pindi | yititi | lalakani | yolongo|mfizi"
+},
+{
+"word": "pindi",
+"blocked": 1,
+"example": "langalakani | pindi | yititi | lalakani | yolongo|mfizi"
+},
+{
+"word": "pisumuka",
+"blocked": 1,
+"example": "Buka bua | pisumuka"
+},
+{
+"word": "djelo",
+"blocked": 1,
+"example": "Ku djelo tu sakana ?"
+},
+{
+"word": "vikuna",
+"blocked": 1,
+"example": "djoka | vikuna | yandula"
+},
+{
+"word": "nsoneki",
+"blocked": 1,
+"example": "Nsoneki |nsoniki"
+},
+{
+"word": "nsoniki",
+"blocked": 1,
+"example": "Nsoneki |nsoniki"
+},
+{
+"word": "mvinza",
+"blocked": 1,
+"example": "Mu vinza, ba mvinza dio."
+},
+{
+"word": "mpindu",
+"blocked": 1,
+"example": "Mpindu | bulombi"
+},
+{
+"word": "mfinda",
+"blocked": 1,
+"example": "mfinda"
+},
+{
+"word": "lukwikilu",
+"blocked": 1,
+"example": "Lukwikilu |lukuikulu"
+},
+{
+"word": "huna",
+"blocked": 1,
+"example": "Mazono huna wa ku ngunini"
+},
+{
+"word": "mpemba",
+"blocked": 1,
+"example": "mpueko | mpemba mpueko | mfumfutu"
+},
+{
+"word": "wijidi",
+"blocked": 1,
+"example": "Mbote ! Wijidi ku Ku nzo mbuanunu nzenza"
+},
+{
+"word": "kampeko",
+"blocked": 1,
+"example": "Mbaji ni ta mona kampeko ka bu ba ko"
+},
+{
+"word": "ntinu",
+"blocked": 1,
+"example": "nzila ya ntinu"
+},
+{
+"word": "nlemvo",
+"blocked": 1,
+"example": "Ku nsila n'lemvo"
+},
+{
+"word": "kondo",
+"blocked": 1,
+"example": "hedi mamba, kiototo kondo pele."
+},
+{
+"word": "chikama",
+"blocked": 1,
+"example": "chikama |sungana"
+},
+{
+"word": "ndjokele",
+"blocked": 1,
+"example": "Ndjokele."
+},
+{
+"word": "tshinkoso",
+"blocked": 1,
+"example": "Tshinkoso nkeshi tshi ta sa."
+},
+{
+"word": "kinsono",
+"blocked": 1,
+"example": "Ntangu kinsono kie."
+},
+{
+"word": "nkombo",
+"blocked": 1,
+"example": "bu ni butisa nkombo zani, mbo ni ba na tuila dia dingi"
+},
+{
+"word": "lemvokela",
+"blocked": 1,
+"example": "Ka tu lemvokela bu tu tengi nkanda andi."
+},
+{
+"word": "muivi",
+"blocked": 1,
+"example": "Mfulu wa vua banda, wa yika muivi bikedi."
+},
+{
+"word": "mianso",
+"blocked": 1,
+"example": "Bambuka: mia mianso mu kintangulu miena."
+},
+{
+"word": "kivianguviangu",
+"blocked": 1,
+"example": "tshivianguviangu, kivianguviangu"
+},
+{
+"word": "nlongi",
+"blocked": 1,
+"example": "Nge ni kilongisi | Nge ni mulongi. | Nge ni nlongi."
+},
+{
+"word": "bintinu",
+"blocked": 1,
+"example": "Kintinu|bintinu"
+},
+{
+"word": "mpasi",
+"blocked": 1,
+"example": "Banzambi ba zebi  diata na mbi wa lembo mpasi"
+},
+{
+"word": "ndemvokela",
+"blocked": 1,
+"example": "Ku ndemvokela"
+},
+{
+"word": "tarana",
+"blocked": 1,
+"example": "Ku Tarana ni ba ka."
+},
+{
+"word": "nsonama",
+"blocked": 1,
+"example": "Tanga mio mia nsonama ku banda."
+},
+{
+"word": "bendo",
+"blocked": 1,
+"example": "Ha fuila ngulu mbakala na bendo"
+},
+{
+"word": "shemi",
+"blocked": 1,
+"example": "Mama ho ti shemi"
+},
+{
+"word": "ndosele",
+"blocked": 1,
+"example": "Ndosele  wo ku mbaji."
+},
+{
+"word": "lwa",
+"blocked": 1,
+"example": "lufunia lwa mpamba | ngolo buani"
+},
+{
+"word": "konso",
+"blocked": 1,
+"example": "Tanga konso dikuma, tula minzo itatu mia ntalu mieka konso muntu."
+},
+{
+"word": "bionso",
+"blocked": 1,
+"example": "bima bia bionso"
+},
+{
+"word": "mpempo",
+"blocked": 1,
+"example": "mpempo"
+},
+{
+"word": "mamonso",
+"blocked": 1,
+"example": "Mawa mo mamonso ba lendi malamba tala manga za mfuba ze."
+},
+{
+"word": "djokele",
+"blocked": 1,
+"example": "Mbua yi djokele buidi bua zole."
+},
+{
+"word": "twa",
+"blocked": 1,
+"example": "Banzambi ba zebi bu ba diatila na mbi,mbi ni tiya twa mukati dia muntu."
+},
+{
+"word": "jimbakne",
+"blocked": 1,
+"example": "Jimbakne. Mua luaka we naku."
+},
+{
+"word": "luhu",
+"blocked": 1,
+"example": "luhu"
+},
+{
+"word": "mvita",
+"blocked": 1,
+"example": "mvita za ndinga"
+},
+{
+"word": "nludi",
+"blocked": 1,
+"example": "Nludi wakulu wu meni ya."
+},
+{
+"word": "mulemvo",
+"blocked": 1,
+"example": "Mulemvo"
+},
+{
+"word": "lapi",
+"blocked": 1,
+"example": "lapi | nsonokono|nsonso"
+},
+{
+"word": "mpeho",
+"blocked": 1,
+"example": "tshini |mpeho"
+},
+{
+"word": "wisasane",
+"blocked": 1,
+"example": "Zabana, wisasane"
+},
+{
+"word": "ndongese",
+"blocked": 1,
+"example": "Ba ndongese."
+},
+{
+"word": "bianso",
+"blocked": 1,
+"example": "Bilumbu bia bianso, ngunga kumi na zole ni yokesa mu sala bantu."
+},
+{
+"word": "ntima",
+"blocked": 1,
+"example": "mutima, ntima|mitima"
+},
+{
+"word": "dipl",
+"blocked": 1,
+"example": "diplôme ye nani..."
+},
+{
+"word": "kwiza",
+"blocked": 1,
+"example": "Bu ka kwiza"
+},
+{
+"word": "banzuzula",
+"blocked": 1,
+"example": "banzuzula|dimbitila |banzakasa"
+},
+{
+"word": "zonsoni",
+"blocked": 1,
+"example": "Ntalu ya nzo ni naka na naka mvula za zonsoni."
+},
+{
+"word": "lwonesa",
+"blocked": 1,
+"example": "Lwonesa! | Bubote shiri |Mia mbote yirikiri"
+},
+{
+"word": "hu",
+"blocked": 1,
+"example": "Nguri aku hu lu hambase. Djuna."
+},
+{
+"word": "nlongokele",
+"blocked": 1,
+"example": "Nlongokele kaka. | Meno kaka na longokele."
+},
+{
+"word": "zonso",
+"blocked": 1,
+"example": "ntangu za zonso"
+},
+{
+"word": "bipo",
+"blocked": 1,
+"example": "Mu buku mu bipo kumi bie mu."
+},
+{
+"word": "nsonekene",
+"blocked": 1,
+"example": "Mu kipo ki, we tshana nge ta longoka na Mbuta Matondo. Hana mvutu nge ku tari  mi nsonekene."
+},
+{
+"word": "wirikila",
+"blocked": 1,
+"example": "Wirikila."
+},
+{
+"word": "mpodi",
+"blocked": 1,
+"example": "Wa handa mpodi, ba na ngangu."
+},
+{
+"word": "mweni",
+"blocked": 1,
+"example": "Mbua mweni"
+},
+{
+"word": "biak",
+"blocked": 1,
+"example": "Bisalu bia kaka ba tu heni.| Bisalu biak ba tu heni."
+},
+{
+"word": "piya",
+"blocked": 1,
+"example": "abu piya"
+},
+{
+"word": "nlonga",
+"blocked": 1,
+"example": "Nsoneka diambu diambu mu n'longa wu fuanakane| Nsoneka diambu diambu mu nlonga wa mubote."
+},
+{
+"word": "ntinta",
+"blocked": 1,
+"example": "mamba |ntinta"
+},
+{
+"word": "wonso",
+"blocked": 1,
+"example": "Bankaka zeto ha ntoto wa n'kaka beri. |Bankaka zeto, ha ntoto wa wonso beri."
+},
+{
+"word": "nkesho",
+"blocked": 1,
+"example": "Bu ka tele bo, ale bakidi nkesho, wele."
+},
+{
+"word": "nsonga",
+"blocked": 1,
+"example": "We na kiozi ka ba n'songa aka tiya ko."
+}
+]

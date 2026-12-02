@@ -511,6 +511,37 @@ export type Database = {
         }
         Relationships: []
       }
+      voice_studio_items: {
+        Row: {
+          corrected_spelling: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          status: string
+          storage_path: string | null
+          word: string
+        }
+        ComputedFields: never
+        Insert: {
+          corrected_spelling?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          status?: string
+          storage_path?: string | null
+          word: string
+        }
+        Update: {
+          corrected_spelling?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          status?: string
+          storage_path?: string | null
+          word?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

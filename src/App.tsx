@@ -41,6 +41,7 @@ const Translator = lazyWithRetry(() => import("./pages/Translator"));
 const AdminCorrections = lazyWithRetry(() => import("./pages/AdminCorrections"));
 const AdminAnalytics = lazyWithRetry(() => import("./pages/AdminAnalytics"));
 const AdminIllustrations = lazyWithRetry(() => import("./pages/AdminIllustrations"));
+const AdminVoiceStudio = lazyWithRetry(() => import("./pages/AdminVoiceStudio"));
 const MbutaMatondo = lazyWithRetry(() => import("./pages/MbutaMatondo"));
 const Privacy = lazyWithRetry(() => import("./pages/Privacy"));
 const Mvita = lazyWithRetry(() => import("./pages/Mvita"));
@@ -79,6 +80,7 @@ const App = () => (
                 <Route path="/admin/corrections" element={<AdminCorrections />} />
                 <Route path="/admin/analytics" element={<AdminAnalytics />} />
                 <Route path="/admin/illustrations" element={<AdminIllustrations />} />
+                <Route path="/admin/studio" element={<AdminVoiceStudio />} />
 
                 <Route path="/mbuta-matondo" element={<MbutaMatondo />} />
                 <Route path="/mvita" element={<Mvita />} />
