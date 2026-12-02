@@ -20,7 +20,7 @@ for n, source in enumerate(sources, 1):
     try:
         args.source=str(source)
         inference.main(args)
-        wav=Path(args.output)/f'vc_{source.stem}_ref_1.0_{args.diffusion_steps}_0.7.wav'
+        wav=Path(args.output)/f'vc_{source.stem}_{Path(args.target).stem}_1.0_{args.diffusion_steps}_0.7.wav'
         subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-af','highpass=f=80,afftdn=nf=-28,adelay=250|250,apad=pad_dur=0.4,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=120,loudnorm=I=-16:TP=-1.5','-ar','44100','-b:a','128k',str(dest)],check=True)
         print(f'CONVERTED {n}/{len(sources)} {(source.stem+'.mp3')}', flush=True)
     except Exception as e:
