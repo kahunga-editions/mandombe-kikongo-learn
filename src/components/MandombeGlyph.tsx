@@ -1,7 +1,7 @@
 import grid from "@/data/mandombe-grid.json";
 import { VIEW_HEIGHT, VIEW_TOP, type MandombeGrid } from "@/lib/mandombeGrid";
 
-const completeGrid = grid as MandombeGrid;
+const completeGrid = grid as unknown as MandombeGrid;
 
 type MandombeGlyphProps = {
   glyph: string;

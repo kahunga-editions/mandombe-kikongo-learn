@@ -10,7 +10,7 @@ describe("Grille Mandombe complète", () => {
   });
 
   it("utilise les tracés de la grille sans fabriquer de glyphe manquant", () => {
-    const tokens = tokenize("bikola", grid as MandombeGrid);
+    const tokens = tokenize("bikola", grid as unknown as MandombeGrid);
     expect(tokens.filter((token) => token.type === "glyph").map((token) => token.key)).toEqual(["bi", "ko", "la"]);
     expect(tokens.some((token) => token.type === "missing")).toBe(false);
   });

@@ -2,7 +2,7 @@ import grid from "@/data/mandombe-grid.json";
 import MandombeGlyph from "@/components/MandombeGlyph";
 import type { MandombeGrid } from "@/lib/mandombeGrid";
 
-const completeGrid = grid as MandombeGrid;
+const completeGrid = grid as unknown as MandombeGrid;
 const names = Object.keys(completeGrid.mazita);
 
 const MandombeGridCatalog = () => (

@@ -17,7 +17,7 @@ interface SyllableEntry {
   meaning: string;
 }
 
-const completeGrid = grid as MandombeGrid;
+const completeGrid = grid as unknown as MandombeGrid;
 const allGlyphEntries: SyllableEntry[] = Object.keys(completeGrid.mazita).map((glyph) => ({
   glyph,
   label: glyph.toUpperCase(),

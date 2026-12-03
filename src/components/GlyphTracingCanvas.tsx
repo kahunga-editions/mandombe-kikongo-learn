@@ -5,7 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import grid from "@/data/mandombe-grid.json";
 import { drawMandombe, tokenize, type MandombeGrid } from "@/lib/mandombeGrid";
 
-const completeGrid = grid as MandombeGrid;
+const completeGrid = grid as unknown as MandombeGrid;
 
 interface GlyphTracingCanvasProps {
   glyph: string;
