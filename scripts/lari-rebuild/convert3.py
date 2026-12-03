@@ -5,6 +5,15 @@ os.chdir('/root/vc/seed-vc')
 sys.path.insert(0, os.getcwd())
 import inference
 import torch
+import torchaudio
+import soundfile as sf
+# Seed-VC appelle torchaudio.save, qui exige TorchCodec dans les versions recentes.
+# soundfile ecrit le WAV sans changer le modele ni le contenu audio.
+def save_wav(filename, tensor, sample_rate, **_kwargs):
+    samples = tensor.detach().cpu().squeeze().numpy()
+    sf.write(str(filename), samples, sample_rate)
+    return None
+torchaudio.save = save_wav
 torch.set_num_threads(2)
 args = SimpleNamespace(f0_condition=False, auto_f0_adjust=False, semi_tone_shift=0, checkpoint=None, config=None, fp16=False, target=os.environ.get('REF','/root/vc/ref/ref.wav'), diffusion_steps=int(os.environ.get('STEPS','30')), length_adjust=1.0, inference_cfg_rate=0.7, output='/root/vc/rebuild/vcwav')
 models = inference.load_models(args)

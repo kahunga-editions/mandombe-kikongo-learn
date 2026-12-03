@@ -1,6 +1,7 @@
 import { useState } from "react";
 import PremiumGate from "@/components/PremiumGate";
 import MandombeSpeaker from "@/components/MandombeSpeaker";
+import MandombeGridCatalog from "@/components/MandombeGridCatalog";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const KilolakaPreview = () => {
@@ -136,13 +137,8 @@ const KilolakaPreview = () => {
             </button>
 
             {showGrid && (
-              <div className="mt-6 rounded-xl border border-gold/20" style={{ height: '80vh' }}>
-                <iframe
-                  src="/kilolaka_grille.html"
-                  title="Grille interactive du Kilolaka"
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                />
+              <div className="mt-6 rounded-xl border border-gold/20 p-4 max-h-[80vh] overflow-auto">
+                <MandombeGridCatalog />
               </div>
             )}
           </PremiumGate>

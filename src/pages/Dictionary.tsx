@@ -15,6 +15,7 @@ import MandombeSpeaker from "@/components/MandombeSpeaker";
 import PronunciationCheck from "@/components/PronunciationCheck";
 import TranslatorPaywall from "@/components/TranslatorPaywall";
 import { lessons, VocabItem } from "@/data/lessons";
+import canonicalEntries from "../../data/dictionary-entries.json";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -79,6 +80,23 @@ const buildStaticDictionary = (): DictionaryEntry[] => {
         });
       }
     }
+  }
+
+  for (const item of canonicalEntries) {
+    const key = item.lari.toLowerCase().trim();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    entries.push({
+      lari: item.lari,
+      mandombe: item.lari,
+      french: item.fr,
+      english: item.en || "",
+      portuguese: "",
+      category: "Buku dia Binsono",
+      categoryFr: "Buku dia Binsono",
+      categoryPt: "Buku dia Binsono",
+      note: item.note,
+    });
   }
 
   return entries;

@@ -2,6 +2,10 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { RotateCcw, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
+import grid from "@/data/mandombe-grid.json";
+import { drawMandombe, tokenize, type MandombeGrid } from "@/lib/mandombeGrid";
+
+const completeGrid = grid as MandombeGrid;
 
 interface GlyphTracingCanvasProps {
   glyph: string;
@@ -9,21 +13,13 @@ interface GlyphTracingCanvasProps {
 }
 
 const CANVAS_SIZE = 280;
-const FONT_NAME = "Masono Mandombe";
-
-const waitForFont = async () => {
-  try { await document.fonts.load(`120px '${FONT_NAME}'`); } catch { /**/ }
-};
 
 const GlyphTracingCanvas = ({ glyph, label }: GlyphTracingCanvasProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [showGuide, setShowGuide] = useState(true);
   const [hasDrawn, setHasDrawn] = useState(false);
-  const [fontReady, setFontReady] = useState(false);
   const { t } = useLanguage();
-
-  useEffect(() => { waitForFont().then(() => setFontReady(true)); }, []);
 
   const drawBg = useCallback((ctx: CanvasRenderingContext2D) => {
     ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
@@ -36,14 +32,16 @@ const GlyphTracingCanvas = ({ glyph, label }: GlyphTracingCanvasProps) => {
     ctx.moveTo(0, m); ctx.lineTo(CANVAS_SIZE, m);
     ctx.stroke();
     ctx.setLineDash([]);
-    if (showGuide && fontReady) {
-      ctx.font = `120px '${FONT_NAME}'`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = "hsla(40,80%,55%,0.13)";
-      ctx.fillText(glyph, m, m + 10);
+    if (showGuide) {
+      drawMandombe(ctx, tokenize(glyph, completeGrid), completeGrid, {
+        cx: m,
+        baselineY: 170,
+        height: 200,
+        maxWidth: 220,
+        color: "hsla(40,80%,55%,0.13)",
+      });
     }
-  }, [glyph, showGuide, fontReady]);
+  }, [glyph, showGuide]);
 
   useEffect(() => {
     const ctx = canvasRef.current?.getContext("2d");

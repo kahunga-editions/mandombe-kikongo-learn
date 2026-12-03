@@ -4,6 +4,9 @@ import { Pen } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GlyphTracingCanvas from "@/components/GlyphTracingCanvas";
+import MandombeGlyph from "@/components/MandombeGlyph";
+import grid from "@/data/mandombe-grid.json";
+import type { MandombeGrid } from "@/lib/mandombeGrid";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface SyllableEntry {
@@ -13,6 +16,15 @@ interface SyllableEntry {
   exampleMandombe: string;
   meaning: string;
 }
+
+const completeGrid = grid as MandombeGrid;
+const allGlyphEntries: SyllableEntry[] = Object.keys(completeGrid.mazita).map((glyph) => ({
+  glyph,
+  label: glyph.toUpperCase(),
+  example: "",
+  exampleMandombe: "",
+  meaning: "",
+}));
 
 // Canonical vowel order: i, u, e, o, a
 const VOWEL_ORDER = ["i", "u", "e", "o", "a"];
@@ -352,6 +364,7 @@ const sectionTabs = [
   { id: "prenasalized", label: "Prénasalisées" },
   { id: "mazindinga", label: "Mazindinga" },
   { id: "special", label: "Vita · Kimpa · Ntalu" },
+  { id: "complete", label: "Grille complète (341)" },
 ];
 
 const MandombeScript = () => {
@@ -391,6 +404,8 @@ const MandombeScript = () => {
           { name: "KIMPA", label: "Kimpa — Voyelles complémentaires", syllables: kimpaEntries },
           { name: "NTALU", label: "Ntalu — Chiffres / Numbers", syllables: ntaluEntries },
         ];
+      case "complete":
+        return [{ name: "TOUS", label: "341 glyphes vectoriels codifiés", syllables: allGlyphEntries }];
       default:
         return [];
     }
@@ -409,6 +424,7 @@ const MandombeScript = () => {
         case "prenasalized": return "MB";
         case "mazindinga": return "SH";
         case "special": return "VITA";
+        case "complete": return "TOUS";
         default: return "vowels";
       }
     })();
@@ -421,6 +437,7 @@ const MandombeScript = () => {
         case "prenasalized": return generateVowelGradation("MB");
         case "mazindinga": return generateVowelGradation("SH");
         case "special": return vitaEntries;
+        case "complete": return allGlyphEntries;
         default: return vowelEntries;
       }
     })();
@@ -528,7 +545,7 @@ const MandombeScript = () => {
                       : "border-border hover:border-primary/30 bg-card"
                   }`}
                 >
-                  <span className="font-mandombe text-2xl text-gold leading-none block h-8" style={{ transform: "translateY(-2em)" }}>{s.glyph}</span>
+                  <span className="h-9 flex items-center justify-center text-gold"><MandombeGlyph glyph={s.glyph} size={34} /></span>
                   <span className="text-[10px] font-bold text-foreground">{s.label}</span>
                 </button>
               ))}
@@ -540,7 +557,7 @@ const MandombeScript = () => {
               <div className="bg-card rounded-2xl border border-border p-8 flex flex-col items-center justify-center">
                 <p className="text-xs text-muted-foreground uppercase tracking-widest mb-4">{t("mandombe.reference")}</p>
                 <div className="w-52 h-52 p-4 overflow-hidden flex items-center justify-center bg-cream dark:bg-background rounded-xl border border-border mb-6">
-                  <span className="font-mandombe text-[96px] text-foreground leading-none block" style={{ transform: "translateY(-1.08em)" }}>{selectedGlyph.glyph}</span>
+                  <MandombeGlyph glyph={selectedGlyph.glyph} size={180} className="text-foreground" />
                 </div>
                 <p className="font-display text-2xl font-bold text-foreground mb-1">{selectedGlyph.label}</p>
                 {selectedGlyph.example && (
