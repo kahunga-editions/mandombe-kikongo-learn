@@ -1,12 +1,14 @@
 # Roadmap
 
 ## En cours
-- [ ] Integrer le document valide au dictionnaire, au traducteur et au corpus Mbuta Matondo, avec synonymes et sans doublons ; corriger `weka movie` en `weka muivi`.
-- [ ] Reinstaller Seed-VC, recuperer les 132 sources Google accessibles et les enregistrements prives du studio, puis corriger la sauvegarde WAV sans TorchCodec.
-- [ ] Convertir les 101 mots du studio en voix Mbuta Matondo et deposer des echantillons dans Files ; aucune voix humaine publiee.
+- [ ] Convertir les 101 enregistrements prives du studio en voix Mbuta Matondo et deposer des echantillons dans Files ; aucune voix humaine publiee.
 - [ ] Reconstruire les phrases du traducteur avec la version D approuvee, puis faire valider des echantillons avant toute installation sur le site.
-- [ ] Integrer la grille vectorielle complete de 341 glyphes a la page Mandombe et a la grille Kilolaka.
 - [ ] Produire une premiere video verticale Mandombe + voix Mbuta Matondo dans Files apres disponibilite d'un extrait audio valide.
+
+## Termine
+- [x] Integrer le document valide au dictionnaire avec synonymes et sans doublons ; corriger `weka movie` en `weka muivi`.
+- [x] Recuperer les 132 sources Google accessibles et les 101 enregistrements prives du studio.
+- [x] Integrer la grille vectorielle complete de 341 glyphes a la page Mandombe et a la grille Kilolaka.
 
 ## En attente de l'autrice
 - [ ] Approuver les nouveaux echantillons audio avant leur publication sur le site.
