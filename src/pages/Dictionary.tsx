@@ -475,7 +475,7 @@ const Dictionary = () => {
               <p className="text-muted-foreground text-lg">{t("dict.noResults")}</p>
             </div>
           ) : (
-            <div className="max-w-4xl mx-auto grid gap-3">
+            <div className="max-w-4xl mx-auto grid grid-cols-1 gap-3">
               {visibleEntries.map((entry, i) => (
                 <div
                   key={`${entry.lari}-${i}`}
@@ -509,7 +509,7 @@ const Dictionary = () => {
                         className="mt-2"
                       />
                     </div>
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-accent/20 text-accent-foreground whitespace-nowrap">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-accent/20 text-accent-foreground self-start max-w-full sm:whitespace-nowrap">
                       {getCategory(entry)}
                     </span>
                   </div>
