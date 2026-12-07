@@ -1564,7 +1564,7 @@ export const lessons: Lesson[] = [
     level: "advanced",
     icon: "📖",
     vocabulary: [
-      { lari: "Bidia", mandombe: "Bidiya", french: "Aliment, nourriture", english: "Food in general" },
+      { lari: "Bidia", mandombe: "Bidia", french: "Aliment, nourriture", english: "Food in general" },
       { lari: "Bilongo", mandombe: "Bilongo", french: "Médicaments", english: "Medicine" },
       { lari: "Bima", mandombe: "Bima", french: "Choses, outils", english: "Things, tools" },
       { lari: "Bimba", mandombe: "Bimba", french: "Goûter, savourer", english: "To taste, to savor" },
@@ -8562,7 +8562,7 @@ export const lessons: Lesson[] = [
     titleFr: "Nourriture : Mudjiri et cuisine",
     titlePt: "Alimentação: Mudjiri e cozinha",
     titleLari: "Bidia: Mudjiri ye lamba",
-    titleMandombe: "Bidiya: Mudjiri ye lamba",
+    titleMandombe: "Bidia: Mudjiri ye lamba",
     description: "Learn food vocabulary around Mudjiri (tropical spinach), maize, and cooking conjugations in Kikongo Lari.",
     descriptionFr: "Apprenez le vocabulaire alimentaire autour du Mudjiri (baselle rouge), du maïs et des conjugaisons de la cuisine en kikongo lari.",
     descriptionPt: "Aprenda vocabulário alimentar sobre o Mudjiri (espinafre tropical), milho e conjugações culinárias em kikongo lari.",

@@ -11,3 +11,4 @@
 
 - Missing Lari speech is rebuilt offline by `scripts/lari-rebuild/` (MMS forced alignment of the reference recordings, whole-word reuse first, syllable splicing otherwise, then Seed-VC into Mbuta Matondo); never installed on the site before the author approves samples, so no unvalidated pronunciation ships.
 - Author raw voice recordings from `/admin/studio` go only to the private admin-only `voice-raw-recordings` bucket and `voice_studio_items`; they are converted offline to Mbuta Matondo and never served, so the author's voice never ships.
+- Dictionary cards draw Mandombe with `src/components/MandombeText.tsx` from the vector grid; a text with any syllable absent from the grid (bare vowels, the h row) is rendered whole by the Masono font, so vector strokes and leftover Latin letters never mix.

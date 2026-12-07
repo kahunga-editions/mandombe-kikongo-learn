@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { cleanMandombe } from "@/lib/mandombeText";
+import MandombeText from "@/components/MandombeText";
 import { SEO } from "@/components/SEO";
 import { Search, BookOpen, Loader2, Infinity as InfinityIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -483,9 +484,12 @@ const Dictionary = () => {
                   <div className="flex flex-col sm:flex-row sm:items-start gap-3">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mandombe block py-4 text-3xl md:text-4xl leading-[2] text-gold">
-                          {cleanMandombe(entry.mandombe)}
-                        </span>
+                        <MandombeText
+                          text={cleanMandombe(entry.mandombe)}
+                          size={48}
+                          className="py-4 text-gold"
+                          fallbackClassName="block text-3xl md:text-4xl leading-[2]"
+                        />
                         <MandombeSpeaker lariText={entry.lari} />
                       </div>
                       <h3 className="mt-6 text-lg font-bold text-foreground/80">{entry.lari}</h3>
