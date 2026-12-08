@@ -1,3 +1,4 @@
+import { requireAuth, unauthorizedResponse } from "../_shared/auth.ts";
 // tts-lari-cached
 // Cache permanent des MP3 Lari dans le bucket public `public-assets/tts-cache/lari/`.
 // 1. Hash stable du couple (texte normalisé, voiceId) -> nom de fichier.
@@ -76,8 +77,16 @@ async function lovableAiFallback(text: string): Promise<Uint8Array | null> {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
-  // Audio de prononciation public : accessible sans compte (le cache limite le coût).
-  // Le token de service reste accepté pour les appels inter-projets.
+  // Paid speech generation: only the internal service token or an admin account.
+  {
+    const serviceToken = req.headers.get("x-service-token");
+    const expected = Deno.env.get("TTS_SERVICE_TOKEN");
+    const isServiceCall = !!serviceToken && !!expected && serviceToken === expected;
+    if (!isServiceCall) {
+      const auth = await requireAuth(req, { requireAdmin: true });
+      if (!auth.ok) return unauthorizedResponse(auth, corsHeaders);
+    }
+  }
 
 
   try {

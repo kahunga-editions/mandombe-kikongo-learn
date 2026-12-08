@@ -100,11 +100,13 @@ async function streamChat({
   onDone: () => void;
   onError: (status: number, msg: string) => void;
 }) {
+  const { data: { session } } = await supabase.auth.getSession();
   const resp = await fetch(CHAT_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+      apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${session?.access_token ?? import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
     },
     body: JSON.stringify({ messages }),
   });
@@ -160,9 +162,14 @@ async function fetchTTSAudio(text: string): Promise<HTMLAudioElement | null> {
 async function transcribeAudio(blob: Blob): Promise<string> {
   const fd = new FormData();
   fd.append("audio", blob, "rec.webm");
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error("Sign-in required");
   const resp = await fetch(STT_URL, {
     method: "POST",
-    headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+    headers: {
+      Authorization: `Bearer ${session.access_token}`,
+      apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+    },
     body: fd,
   });
   if (!resp.ok) throw new Error("STT failed");

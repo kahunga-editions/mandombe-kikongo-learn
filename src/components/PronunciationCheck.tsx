@@ -7,6 +7,7 @@ import { lookupLari } from "@/lib/lariDictionary";
 import { diagnose as diagnoseLocal, isWebSpeechSupported, recognizeOnce } from "@/lib/lariSyllables";
 import { createMbutaAudio } from "@/lib/mbutaVoice";
 
+import { supabase } from "@/integrations/supabase/client";
 const STT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/stt-lari`;
 
 type Verdict = "excellent" | "good" | "retry";
@@ -79,9 +80,14 @@ const PronunciationCheck = ({ expected, mandombe, meaning, className, compact }:
       const fd = new FormData();
       fd.append("audio", blob, "rec.webm");
       fd.append("expected", expected);
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error("Connectez-vous pour faire vérifier votre prononciation.");
       const resp = await fetch(STT_URL, {
         method: "POST",
-        headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
         body: fd,
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);

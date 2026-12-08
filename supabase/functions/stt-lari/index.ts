@@ -5,9 +5,10 @@
 //   2. Pronunciation check: client passes `expected` (the Lari word/phrase the
 //      user was supposed to say). We transcribe, normalize, compute a similarity
 //      score (Levenshtein-based) and return a verdict + colored feedback.
-// Public: open to anonymous users, like its peers (mbuta-matondo, translate-lari).
+// Requires a signed-in account (metered transcription).
 
 import { diagnose } from "../_shared/lari-syllables.ts";
+import { requireAuth, unauthorizedResponse } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -65,6 +66,10 @@ function verdictOf(score: number): "excellent" | "good" | "retry" {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  // Paid transcription: signed-in accounts only.
+  const auth = await requireAuth(req);
+  if (!auth.ok) return unauthorizedResponse(auth, corsHeaders);
 
   try {
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");

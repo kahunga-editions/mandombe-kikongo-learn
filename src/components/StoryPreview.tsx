@@ -4,6 +4,7 @@ import TranslationSpeaker from "@/components/TranslationSpeaker";
 import LingalaMandombe from "@/components/LingalaMandombe";
 import { useLanguage, Language } from "@/contexts/LanguageContext";
 import { useTranslatedContent } from "@/hooks/useTranslatedContent";
+import { usePremiumContent } from "@/hooks/usePremiumContent";
 import { Loader2 } from "lucide-react";
 import nsayiPanel1 from "@/assets/nsayi-panel-1.jpg";
 import nsayiPanel2 from "@/assets/nsayi-panel-2.jpg";
@@ -47,7 +48,9 @@ const LANG_META: Record<Language, { flag: string; label: string }> = {
 
 /* ── Story data – texte fidèle au PDF ── */
 
-const storyPanels = [
+type StoryPanel = { image: string; lari: string; mandombe?: string; french: string };
+
+const storyPanels: StoryPanel[] = [
   {
     image: nsayiPanel1,
     lari: "Lumbu tshi moshi, mu ntangu ya ntama, ku nsi ya Kongo, muana n'Kento beri ta nkumbu Nsayi na ndiku'andi Sunda.",
@@ -63,126 +66,43 @@ const storyPanels = [
     lari: "Mu ntama, bantu bo ba lombo ba na taLuLu tshiya ntangu, ntangu beri talaka mu zaba buishi.",
     french: "Avant, les gens qui n'avaient pas de montres, utilisaient le soleil pour savoir l'heure qu'il était.",
   },
-  {
-    image: nsayiPanel4,
-    lari: "Tshibuka tshia ntangu beri tala : bula tshini tshiyau bueri ba hana ntangu.",
-    mandombe: "Tshibuka KIA ntangu beri tala : bula tshini tshiyau bueri ba hana ntangu.",
-    french: "Ils regardaient la position du soleil dans le ciel pour estimer l'heure en se basant sur la longueur de leur ombre.",
-  },
-  {
-    image: nsayiPanel5,
-    lari: "Tala tshini tshia tshiri tshia fioti, ntangu ya kala ku nzo mikanda yi fueni kue bale ba.",
-    mandombe: "Tala tshini KIA tshiri KIA fioti, ntangu ya kala ku nzo mikanda yi fueni kue bale ba.",
-    french: "Si l'ombre était proche de toi, tu savais qu'il fallait repartir pour l'école, pour les écoliers par exemple.",
-  },
-  {
-    image: nsayiPanel6,
-    lari: "Mu zaba ntangu, bantu zulu kua beri tala : ntangu ya mana ba ha mbata n'tu au ba zaba ti buishi bueka kati kati.",
-    french: "Par exemple, si le soleil était haut dans le ciel, juste au-dessus de leur tête, ils savaient qu'il était environ midi.",
-  },
-  {
-    image: nsayiPanel7,
-    lari: "Nsayi nzo mikanda ya ka tomo zolo.",
-    french: "Nsayi était une petite fille qui aimait beaucoup l'école.",
-  },
-  {
-    image: nsayiPanel8,
-    lari: "Mabuku ma ka zolo mu tanga, weri zolo mpe mu kue tsoneka binsamu.",
-    mandombe: "Mabuku ma ka zolo mu tanga, weri zolo mpe mu kue NSONEKA binsamu.",
-    french: "Elle adorait lire des livres et écrire des histoires.",
-  },
-  {
-    image: nsayiPanel9,
-    lari: "Weri tomo wirikila mieri longesa ba milongi miandi, mboko keri tsoneka mi mingi mu mikanda miandi.",
-    mandombe: "Weri tomo wirikila mieri longesa ba milongi miandi, mboko keri NSONEKA mi mingi mu mikanda miandi.",
-    french: "En classe, elle écoutait attentivement ses professeurs et prenait des notes dans son cahier.",
-  },
-  {
-    image: nsayiPanel10,
-    lari: "Bu keri kala kuna nzo andi ntangu ya yingi keri bonga mu tanga ma buku na mu tsoneka binsamu bia ba nduku zandi.",
-    mandombe: "Bu keri kala kuna nzo andi ntangu ya yingi keri bonga mu tanga ma buku na mu kue NSONEKA binsamu bia ba nduku zandi.",
-    french: "Lorsqu'elle rentrait chez elle, elle passait des heures à lire et à écrire des histoires pour ses amis.",
-  },
-  {
-    image: nsayiPanel11,
-    lari: "Tata 'ndi na mama'ndi mpe mikanda mia bishi kanda beri mu sarisa.",
-    french: "Ses parents aussi lui faisaient faire des lettres pour la famille.",
-  },
-  {
-    image: nsayiPanel12,
-    lari: "Weri nandi ka mbuki lumbu ngati ka buka bala ba ha hata diandi.",
-    french: "Elle rêvait de devenir médecin un jour et de soigner les enfants de son village.",
-  },
-  {
-    image: nsayiPanel13,
-    lari: "Nsayi wa tomo zolo mu kue zebe ku mukobo ba na Sunda.",
-    french: "Nsayi aimait beaucoup aller dans la savane avec Sunda.",
-  },
-  {
-    image: nsayiPanel14,
-    lari: "Ntangu za zonso zi beri kuenda kuna ngula nsayiyeri mu baka mu bio bia bionsoni bi keri kue mone na bia nzenza bi ka lembo toko mona.",
-    french: "Chaque fois qu'elles y allaient, elles prenaient plaisir à explorer et à découvrir de nouvelles choses.",
-  },
-  {
-    image: nsayiPanel15,
-    lari: "Diambu di ka tomo zolo, ni tsha kua buwa. Nsunga buwa bu ba tshele ngabu na ngabu ya ka tomo zolo, na luhu lua buo bu keri tshiya ka.",
-    french: "Une de ses activités favorites était de ramasser des champignons. Elle aimait l'odeur des champignons frais et le goût de ceux qu'elle ramassait.",
-  },
-  {
-    image: nsayiPanel16,
-    lari: "Ntangu ya yingi keri yokesa mu kue tombe na mu kue tshe buwa.",
-    french: "Elle passait des heures à chercher les meilleurs champignons et à les ramasser avec soin.",
-  },
-  {
-    image: nsayiPanel17,
-    lari: "Bu keri baka buwa bua buingi, mbo keri kabila mpe ba ndiku zandi.",
-    french: "Quand elle en ramassait beaucoup, elle partageait aussi avec ses amis.",
-  },
-  {
-    image: nsayiPanel18,
-    lari: "Nsayi buwa bu moshi keri tomo zomo mu tsha tshina bu tsheri fuana.",
-    french: "Nsayi avait un champignon préféré qu'elle aimait beaucoup ramasser dans la savane quand c'était la saison.",
-  },
-  {
-    image: nsayiPanel19,
-    lari: "Buwa buo nkumbu nsempela bua mua mbuaki bue.",
-    french: "Il s'appelle « nsempela » et a une couleur orangée vif.",
-  },
-  {
-    image: nsayiPanel20,
-    lari: "Bua toma bue, Nsayi bua keri zolo mu kue tsha na Sunda na mu kue bua kabi kue ba ndiku zandi.",
-    french: "Il est délicieux, Nsayi adorait le ramasser avec Sunda et le partager avec ses amis.",
-  },
-  {
-    image: nsayiPanel21,
-    lari: "Bu keri kue yunga ku mukobo na Sunda, ntangu ya yingi beri yokesa mu kue tombe buva na malombo ma bina.",
-    french: "Lorsqu'elle allait dans la savane avec Sunda, elles passaient toujours beaucoup de temps à chercher des champignons et à ramasser des fruits selon les saisons.",
-  },
-  {
-    image: nsayiPanel22,
-    lari: "Kue yandi, nsempela luhu lua yandi kaka lueri nandi, ntangu za zaonso nkatika nsakati lueri mu taka.",
-    french: "Pour elle, « nsempela » avait une saveur unique et était un délice à chaque fois.",
-  },
-  {
-    image: nsayiPanel23,
-    lari: "Nsayi wa tomo zolo mpe mu kue zebe ku sangi mu kue tshe bikola na malombo.",
-    french: "Nsayi adorait également passer du temps à explorer la forêt pour y ramasser des légumes et des fruits.",
-  },
-  {
-    image: nsayiPanel24,
-    lari: "Bikola bi ka tomo zolo ni musekeni, wua keri zolo ni wa muamba ngaji.",
-    french: "Parmi ses légumes préférés se trouvait le musekeni, une plante comestible dont les jeunes feuilles étaient délicieuses surtout cuites dans la sauce de palme.",
-  },
-  {
-    image: nsayiPanel25,
-    lari: "Nsayi wa tomo zolo mpe ntinia.",
-    french: "Nsayi aimait aussi le ntinia, une liane dont on mange les extrémités tendres comme un légume après l'avoir fait bouillir.",
-  },
 ];
+
+/* Panels 4-25: only the illustrations stay here; the text is served to Premium accounts. */
+const premiumPanelImages: string[] = [
+  nsayiPanel4,
+  nsayiPanel5,
+  nsayiPanel6,
+  nsayiPanel7,
+  nsayiPanel8,
+  nsayiPanel9,
+  nsayiPanel10,
+  nsayiPanel11,
+  nsayiPanel12,
+  nsayiPanel13,
+  nsayiPanel14,
+  nsayiPanel15,
+  nsayiPanel16,
+  nsayiPanel17,
+  nsayiPanel18,
+  nsayiPanel19,
+  nsayiPanel20,
+  nsayiPanel21,
+  nsayiPanel22,
+  nsayiPanel23,
+  nsayiPanel24,
+  nsayiPanel25,
+];
+
 
 const StoryPreview = () => {
   const { t, language } = useLanguage();
   const { getTranslation, isTranslating } = useTranslatedContent({ alwaysDynamic: true });
+  const premiumContent = usePremiumContent();
+  const premiumPanels: StoryPanel[] = (premiumContent?.storyPanels ?? []).map((panel, i) => ({
+    ...panel,
+    image: premiumPanelImages[i],
+  }));
 
   const layouts: Array<"wide" | "left" | "right"> = ["wide", "right", "left"];
   const { flag, label } = LANG_META[language];
@@ -244,7 +164,12 @@ const StoryPreview = () => {
             <div className="px-4 md:px-6 pb-6">
               <PremiumGate label={t("stories.continue")}>
                 <div className="space-y-6">
-                  {storyPanels.slice(3).map((panel, i) => (
+                  {!premiumContent && (
+                    <div className="flex justify-center py-10">
+                      <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+                    </div>
+                  )}
+                  {premiumPanels.map((panel, i) => (
                     <ComicPanel
                       key={i + 3}
                       image={panel.image}
@@ -261,7 +186,7 @@ const StoryPreview = () => {
                   ))}
 
                   {/* Story ending */}
-                  <div className="text-center py-6 border-t border-border">
+                  <div className={premiumContent ? "text-center py-6 border-t border-border" : "hidden"}>
                     <p className="font-mandombe text-3xl text-gold/60 mb-2">Nsamu wusukidi</p>
                     <p className="font-display text-lg text-foreground italic">{t("stories.end")}</p>
                   </div>

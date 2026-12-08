@@ -87,11 +87,12 @@ const Mvita = () => {
         console.error(error);
       } else if (!data) {
         // safety net : create profile if trigger missed (existing users)
+        await supabase.rpc("ensure_battle_profile");
         const { data: created } = await supabase
           .from("battle_profiles")
-          .insert({ user_id: user.id, battle_name: user.email?.split("@")[0] ?? "Nlongoki" })
           .select("battle_name, elo, league, wins, losses, draws, games_played")
-          .single();
+          .eq("user_id", user.id)
+          .maybeSingle();
         setProfile(created ?? null);
       } else {
         setProfile(data);

@@ -64,6 +64,16 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Only orders this account created on the site are ever looked up at PayPal.
+    const { data: ownOrder, error: ownOrderError } = await supabase
+      .from("paypal_orders")
+      .select("order_id")
+      .eq("order_id", orderId)
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (ownOrderError) throw ownOrderError;
+    if (!ownOrder) throw new HttpError("This PayPal order does not belong to the signed-in user", 403);
+
     let order = await paypalRequest(`/v2/checkout/orders/${orderId}`);
     let unit = assertOrderOwnership(order, user.id);
 

@@ -1,11 +1,15 @@
 import { useState } from "react";
 import PremiumGate from "@/components/PremiumGate";
+import { usePremiumContent } from "@/hooks/usePremiumContent";
 import MandombeSpeaker from "@/components/MandombeSpeaker";
 import MandombeGridCatalog from "@/components/MandombeGridCatalog";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const KilolakaPreview = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const premiumContent = usePremiumContent();
+  const advancedMeanings: Record<string, string> =
+    premiumContent?.kilolakaMeanings[language] ?? premiumContent?.kilolakaMeanings.fr ?? {};
   const [showGrid, setShowGrid] = useState(false);
 
   return (
@@ -82,7 +86,7 @@ const KilolakaPreview = () => {
                         <span className="font-mandombe text-2xl text-gold block mb-2">{key.charAt(0).toUpperCase() + key.charAt(1)}</span>
                         <span className="font-display text-lg font-bold text-gold">{key.charAt(0).toUpperCase() + key.charAt(1)}</span>
                       </div>
-                      <p className="text-cream/80 text-xs">{t(`${key}.meaning`)}</p>
+                      <p className="text-cream/80 text-xs">{advancedMeanings[key] ?? ""}</p>
                     </div>
                   ))}
                 </div>
@@ -99,7 +103,7 @@ const KilolakaPreview = () => {
                         <span className="font-mandombe text-2xl text-gold block mb-2">{key.charAt(0).toUpperCase() + key.charAt(1)}</span>
                         <span className="font-display text-lg font-bold text-gold">{key.charAt(0).toUpperCase() + key.charAt(1)}</span>
                       </div>
-                      <p className="text-cream/80 text-xs">{t(`${key}.meaning`)}</p>
+                      <p className="text-cream/80 text-xs">{advancedMeanings[key] ?? ""}</p>
                     </div>
                   ))}
                 </div>
@@ -116,7 +120,7 @@ const KilolakaPreview = () => {
                         <span className="font-mandombe text-2xl text-gold block mb-2">{key.charAt(0).toUpperCase() + key.charAt(1)}</span>
                         <span className="font-display text-lg font-bold text-gold">{key.charAt(0).toUpperCase() + key.charAt(1)}</span>
                       </div>
-                      <p className="text-cream/80 text-xs">{t(`${key}.meaning`)}</p>
+                      <p className="text-cream/80 text-xs">{advancedMeanings[key] ?? ""}</p>
                     </div>
                   ))}
                 </div>

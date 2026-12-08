@@ -49,7 +49,7 @@ const AdminIllustrations = () => {
     const files = (data || []).filter((f) => f.name && !f.name.startsWith("."));
     if (files.length) {
       const paths = files.map((f) => `${FOLDER}/${f.name}`);
-      const { data: signed } = await supabase.storage.from(BUCKET).createSignedUrls(paths, 3600);
+      const { data: signed } = await supabase.storage.from(BUCKET).createSignedUrls(paths, 120);
       (signed || []).forEach((s, i) => {
         const slot = files[i].name.replace(/\.[^.]+$/, "");
         if (s.signedUrl) {

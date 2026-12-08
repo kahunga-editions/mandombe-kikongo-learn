@@ -6,7 +6,6 @@ import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cleanMandombe } from "@/lib/mandombeText";
-import words from "@/data/studioWords.json";
 import { Mic, Square, Save, RotateCcw, Ban } from "lucide-react";
 
 type Word = { word: string; blocked: number; example: string };
@@ -86,6 +85,7 @@ export default function AdminVoiceStudio() {
   const { isAdmin, loading } = useAuth();
   const nav = useNavigate();
   const [done, setDone] = useState<Record<string, string>>({});
+  const [list, setList] = useState<Word[]>([]);
   useEffect(() => { if (!loading && !isAdmin) nav("/"); }, [loading, isAdmin, nav]);
   useEffect(() => {
     if (!isAdmin) return;
@@ -95,8 +95,14 @@ export default function AdminVoiceStudio() {
       setDone(m);
     });
   }, [isAdmin]);
+  // The prompt list is only delivered to admin accounts, by the server.
+  useEffect(() => {
+    if (!isAdmin) return;
+    supabase.functions.invoke("studio-words", { body: {} }).then(({ data }) => {
+      setList(((data as { words?: Word[] } | null)?.words) ?? []);
+    });
+  }, [isAdmin]);
   if (!isAdmin) return null;
-  const list = words as Word[];
   const remaining = list.filter((w) => !done[w.word]).length;
   return (
     <div className="min-h-screen">

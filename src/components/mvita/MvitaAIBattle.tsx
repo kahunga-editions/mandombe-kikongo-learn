@@ -116,26 +116,11 @@ export const MvitaAIBattle = ({ difficulty, playerElo, userId, battleName, oppon
   const persist = async () => {
     if (!userId || saved) return;
     setSaved(true);
-    const { data: current, error: fetchErr } = await supabase
-      .from("battle_profiles")
-      .select("wins, losses, draws, games_played")
-      .eq("user_id", userId)
-      .maybeSingle();
-    if (fetchErr || !current) {
-      console.error(fetchErr);
-      toast.error("Sauvegarde du score échouée");
-      return;
-    }
-    const { error } = await supabase
-      .from("battle_profiles")
-      .update({
-        elo: newElo,
-        wins: current.wins + (result === 1 ? 1 : 0),
-        losses: current.losses + (result === 0 ? 1 : 0),
-        draws: current.draws + (result === 0.5 ? 1 : 0),
-        games_played: current.games_played + 1,
-      })
-      .eq("user_id", userId);
+    // The server computes and stores the new rating; the app cannot write it.
+    const { error } = await supabase.rpc("record_battle_result", {
+      _difficulty: difficulty,
+      _score: result,
+    });
     if (error) {
       console.error(error);
       toast.error("Sauvegarde du score échouée");

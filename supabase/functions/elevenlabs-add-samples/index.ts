@@ -21,7 +21,15 @@ Deno.serve(async (req) => {
 
     const formData = await req.formData();
     
-    const voiceId = formData.get("voice_id")?.toString() || "Gz9w9RNGNUZjVYbvzXY7";
+    // Only the site's own voice may be edited, never another voice of the account.
+    const SITE_VOICE_ID = "Gz9w9RNGNUZjVYbvzXY7";
+    const voiceId = formData.get("voice_id")?.toString() || SITE_VOICE_ID;
+    if (voiceId !== SITE_VOICE_ID) {
+      return new Response(
+        JSON.stringify({ error: "Voice not allowed" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
     const name = formData.get("name")?.toString() || "Lari Native Speaker";
 
     // First, get existing voice info to preserve settings

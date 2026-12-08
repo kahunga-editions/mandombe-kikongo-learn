@@ -14,13 +14,13 @@ const PremiumGate = ({ children, label = "Contenu Premium" }: PremiumGateProps) 
   const { user, isPremium, loading } = useAuth();
   const navigate = useNavigate();
 
-  if (loading) return <>{children}</>;
+  // Locked content is never put on the page: access is decided by the server.
+  if (loading) return <div className="min-h-[320px]" aria-hidden="true" />;
   if (isPremium) return <>{children}</>;
 
   return (
-    <div className="relative">
-      <div className="pointer-events-none blur-sm opacity-50">{children}</div>
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-earth-deep/60 backdrop-blur-sm rounded-xl p-4 overflow-y-auto">
+    <div className="relative min-h-[320px]">
+      <div className="absolute inset-0 flex flex-col items-center justify-center bg-earth-deep/80 rounded-xl p-4 overflow-y-auto">
         <div className="w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center mb-4">
           <Lock className="w-7 h-7 text-gold" />
         </div>

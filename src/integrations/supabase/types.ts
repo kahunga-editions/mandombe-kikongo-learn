@@ -337,6 +337,25 @@ export type Database = {
         }
         Relationships: []
       }
+      paypal_orders: {
+        Row: {
+          created_at: string
+          order_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          order_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          order_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -560,6 +579,10 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      ensure_battle_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_lifetime_access: {
         Args: { _product: string; _user_id: string }
         Returns: boolean
@@ -588,6 +611,10 @@ export type Database = {
           msg_id: number
           read_ct: number
         }[]
+      }
+      record_battle_result: {
+        Args: { _difficulty: string; _score: number }
+        Returns: number
       }
       sync_stripe_premium_event: {
         Args: {

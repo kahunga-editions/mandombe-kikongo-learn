@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { LESSONS_CORPUS, filterLessons, getExercisesByLesson } from "../_shared/lessons-corpus.ts";
+import { getEntitlement } from "../_shared/entitlement.ts";
 import { MBUTA_CORPUS_V2 } from "../_shared/mbuta-corpus-v2.ts";
 import { MBUTA_LECONS } from "../_shared/mbuta-lecons.ts";
 import { mbutaOfflineReply } from "../_shared/offline-fallback.ts";
@@ -737,7 +738,7 @@ Toute entrée enregistrée dans le traducteur ou validée par l'admin et impliqu
 ${lines.join("\n")}`;
 }
 
-async function handleToolCall(name: string, args: Record<string, unknown>): Promise<unknown> {
+async function handleToolCall(name: string, args: Record<string, unknown>, isPremium = false): Promise<unknown> {
   try {
     if (name === "get_conjugations") {
       const forms = findConjugations({
@@ -758,11 +759,15 @@ async function handleToolCall(name: string, args: Record<string, unknown>): Prom
     if (name === "search_dictionary") {
       const query = String(args.query ?? "").trim();
       if (!query) return { results: [], note: "empty query" };
+      // Keep only letters, digits, spaces, apostrophes and hyphens so the text
+      // can never add or alter filter conditions.
+      const safeQuery = query.replace(/[^\p{L}\p{N}\s'-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+      if (!safeQuery) return { results: [], note: "empty query" };
 
       const { data: corrections } = await supabase
         .from("translation_corrections")
         .select("source_text, source_lang, target_lang, corrected_translation, corrected_mandombe, corrected_ipa, notes")
-        .or(`source_text.ilike.%${query}%,corrected_translation.ilike.%${query}%`)
+        .or(`source_text.ilike.%${safeQuery}%,corrected_translation.ilike.%${safeQuery}%`)
         .limit(10);
 
       const lower = query.toLowerCase();
@@ -818,11 +823,16 @@ async function handleToolCall(name: string, args: Record<string, unknown>): Prom
     }
 
     if (name === "get_lessons") {
-      return filterLessons(args.level as string | undefined, args.topic as string | undefined);
+      // Advanced lessons are Premium content: never handed to other accounts.
+      const lessons = filterLessons(args.level as string | undefined, args.topic as string | undefined);
+      return isPremium ? lessons : lessons.filter((l) => l.level !== "advanced");
     }
 
     if (name === "get_exercises") {
-      return getExercisesByLesson(args.lesson_id as string | undefined, args.type as string | undefined);
+      const rows = getExercisesByLesson(args.lesson_id as string | undefined, args.type as string | undefined);
+      if (isPremium) return rows;
+      const advancedIds = new Set(LESSONS_CORPUS.filter((l) => l.level === "advanced").map((l) => l.id));
+      return rows.filter((r) => !advancedIds.has(r.lesson_id));
     }
 
     return { error: `Unknown tool: ${name}` };
@@ -917,14 +927,11 @@ serve(async (req) => {
       status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-  {
-    const tmp = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const { data: { user } } = await tmp.auth.getUser(token);
-    if (!user) {
-      return new Response(JSON.stringify({ error: "Invalid or expired token" }), {
-        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+  const entitlement = await getEntitlement(req);
+  if (!entitlement.userId) {
+    return new Response(JSON.stringify({ error: "Invalid or expired token" }), {
+      status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 
   try {
@@ -937,11 +944,18 @@ serve(async (req) => {
     }
 
     // Cap conversation history to prevent unbounded prompt growth.
-    const trimmed = rawMessages.slice(-MAX_MESSAGES).map((m: any) => {
-      if (typeof m?.content === "string" && m.content.length > MAX_MESSAGE_CHARS) {
-        return { ...m, content: m.content.slice(0, MAX_MESSAGE_CHARS) };
-      }
-      return m;
+    // Callers may only send plain user/assistant text: the assistant's own
+    // instructions and tool results are always written by the server.
+    const trimmed = rawMessages.slice(-MAX_MESSAGES).flatMap((m: any) => {
+      const role = m?.role === "user" || m?.role === "assistant" ? m.role : null;
+      if (!role) return [];
+      const text = typeof m?.content === "string"
+        ? m.content
+        : Array.isArray(m?.content)
+          ? m.content.map((p: any) => (p?.type === "text" && typeof p?.text === "string" ? p.text : "")).join(" ")
+          : "";
+      if (!text.trim()) return [];
+      return [{ role, content: text.slice(0, MAX_MESSAGE_CHARS) }];
     });
     const messages = trimmed;
 
@@ -1031,7 +1045,7 @@ serve(async (req) => {
           } catch (_) {
             parsedArgs = {};
           }
-          const result = await handleToolCall(tc.function?.name, parsedArgs);
+          const result = await handleToolCall(tc.function?.name, parsedArgs, entitlement.isPremium);
           conversation.push({
             role: "tool",
             tool_call_id: tc.id,

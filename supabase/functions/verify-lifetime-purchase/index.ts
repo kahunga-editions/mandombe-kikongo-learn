@@ -38,11 +38,6 @@ serve(async (req) => {
     const user = userData.user;
 
     const session = await stripe.checkout.sessions.retrieve(session_id);
-    if (session.payment_status !== "paid") {
-      return new Response(JSON.stringify({ verified: false, status: session.payment_status }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
     const metaUser = session.metadata?.user_id;
     const metaProduct = session.metadata?.product;
     // Strict ownership: reject any session without a matching user_id in metadata.
@@ -52,6 +47,12 @@ serve(async (req) => {
     if (!metaUser || metaUser !== user.id || metaProduct !== "translator_dictionary") {
       return new Response(JSON.stringify({ error: "Session does not belong to this user" }), {
         status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    // Payment status is only disclosed once the session is proven to be the caller's.
+    if (session.payment_status !== "paid") {
+      return new Response(JSON.stringify({ verified: false, status: session.payment_status }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

@@ -57,6 +57,11 @@ Deno.serve(async (req) => {
     if (!order.id || typeof order.id !== "string") {
       throw new Error("PayPal did not return an order ID");
     }
+    // Bind the order to the buyer so only this account can confirm it later.
+    const { error: bindError } = await supabase
+      .from("paypal_orders")
+      .insert({ order_id: order.id, user_id: user.id });
+    if (bindError) throw bindError;
     return new Response(JSON.stringify({ orderId: order.id }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

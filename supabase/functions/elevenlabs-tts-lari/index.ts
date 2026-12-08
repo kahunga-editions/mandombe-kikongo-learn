@@ -307,9 +307,11 @@ Deno.serve(async (req) => {
   const expectedServiceToken = Deno.env.get("TTS_SERVICE_TOKEN");
   const isServiceCall = !!serviceToken && !!expectedServiceToken && serviceToken === expectedServiceToken;
 
-  // Public endpoint: TTS is used on public pages (e.g. /mbuta-matondo) so we
-  // do NOT require a signed-in user. Service token still bypasses any future gate.
-  void isServiceCall;
+  // Paid speech generation: only the internal service token or an admin account.
+  if (!isServiceCall) {
+    const auth = await requireAuth(req, { requireAdmin: true });
+    if (!auth.ok) return unauthorizedResponse(auth, corsHeaders);
+  }
 
   try {
     const ELEVENLABS_API_KEY = Deno.env.get("ELEVENLABS_API_KEY");
