@@ -43,6 +43,13 @@
       "when": 1796721151508,
       "tag": "0005_security_hardening_roles_battle_paypal",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796721687225,
+      "tag": "0006_restrict_public_assets_listing",
+      "breakpoints": true
     }
   ]
 }
